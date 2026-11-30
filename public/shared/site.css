@@ -2222,7 +2222,7 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .data-table .lines{display:grid;justify-items:start;gap:var(--space-1)}
 
 #capacity-storage tbody th code{white-space:normal}
-@media not all and (min-width:40em){#capacity-storage tbody th:first-child{min-inline-size:min(100%,8rem);padding-inline-end:var(--space-3)}}
+@media not all and (min-width:40em){#capacity-storage tbody th:first-child{flex-basis:auto;min-inline-size:0;padding-inline-end:var(--space-3)}}
 @media (min-width:48em){#capacity-storage tbody th .cell-note{max-inline-size:none;white-space:nowrap}}
 
 .host-tables caption{color:var(--color-text-muted);font-size:var(--text-label);font-weight:var(--weight-medium);line-height:var(--leading-tight)}
