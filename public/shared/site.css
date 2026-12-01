@@ -1360,6 +1360,7 @@ ul.tag-list{margin:0;padding:0;list-style:none}
 
 .tip[data-tip=""]{cursor:auto}
 .tip[data-tip=""]::after{content:none}
+.panel--build-log>:is(.panel__header,p){padding-inline:var(--space-4)}
 
 .console{max-block-size:min(32rem,70vh);overflow:auto;padding:var(--space-3) var(--space-4);background:var(--color-term);color:var(--color-term-text);scrollbar-color:var(--color-term-muted) var(--color-term);border-radius:var(--radius)}
 
