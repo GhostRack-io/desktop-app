@@ -2156,6 +2156,27 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .billing-tabs{margin-block-start:calc(var(--space-4) * -1)}
 @media not all and (min-width:40em){#charges td:first-of-type{flex-basis:100%}}
 
+.evm-networks{grid-template-columns:minmax(0,1fr)}
+@media (min-width:40em){.evm-networks--billing{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.choice__title .chain-pair{position:absolute;inset-block-start:var(--space-4);inset-inline-end:var(--space-4);inline-size:1.5rem;block-size:1.5rem}
+.chain-pair{position:relative;display:inline-block;flex:none;inline-size:1.25em;block-size:1.25em;margin-inline-end:.3em;vertical-align:-.3em}
+.chain-pair>.chain-logo--token{display:block;inline-size:100%;block-size:100%}
+.chain-pair>.chain-logo--chain{position:absolute;inset-inline-end:-.3em;inset-block-end:-.3em;inline-size:55%;block-size:55%;box-sizing:border-box;padding:.0625rem;border-radius:50%;background:var(--color-solid);box-shadow:0 0 0 var(--border) var(--color-border-strong)}
+.choice__title .chain-pair{margin-inline-end:0}
+
+.deposit-network{display:inline-flex;align-items:center;gap:var(--space-2)}
+.deposit-logo{display:inline-flex}
+.deposit-logo [data-logo]:not([hidden]){display:inline-flex}
+.deposit-logo>[data-logo]>.chain-logo{inline-size:1.25em;block-size:1.25em}
+.deposit-network .chain-pair{margin-inline-end:.25em;vertical-align:baseline}
+
+.evm-address{display:grid;gap:var(--space-4);justify-items:start}
+.evm-address__text{display:grid;gap:var(--space-2);min-inline-size:0;max-inline-size:100%}
+.evm-address__text .ident code{min-inline-size:0;overflow-wrap:anywhere}
+.evm-address__qr:not([hidden]){inline-size:9rem}
+.evm-address__qr .qr{inline-size:100%}
+@media (min-width:40em){.evm-address{grid-template-columns:auto auto;justify-content:start;align-items:start;column-gap:var(--space-6)}}
+
 .notices{gap:var(--space-3)}
 .notices__item{position:relative;display:grid;gap:var(--space-1)}
 .notices__bar{display:flex;align-items:center;justify-content:flex-end;gap:var(--space-2);font-size:var(--text-sm)}
