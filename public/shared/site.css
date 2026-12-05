@@ -618,7 +618,7 @@ main:focus{outline:none}
 
 :is(.section,.panel) .panel{--inset:0rem;padding:0;border:0;background:none;box-shadow:none}
 :is(.section,.panel) .panel::before,:is(.section,.panel) .panel::after{content:none}
-:is(.section,.panel) .panel>:first-child{background:none}
+:is(.section,.panel) .panel>:first-child:not([data-live],.table-wrap,.visually-hidden),:is(.section,.panel) .panel>[data-live]:first-child>:first-child{background:none}
 .section__header,.panel__header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-4)}
 .app-cards .panel__header{flex-wrap:nowrap}
 .app-cards .panel__title{min-inline-size:0;overflow-wrap:anywhere}
