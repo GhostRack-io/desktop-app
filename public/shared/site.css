@@ -2154,6 +2154,8 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 
 
 .billing-tabs{margin-block-start:calc(var(--space-4) * -1)}
+
+.page>[data-live=deposits]{display:contents}
 @media not all and (min-width:40em){#charges td:first-of-type{flex-basis:100%}}
 
 .evm-networks{grid-template-columns:minmax(0,1fr)}
