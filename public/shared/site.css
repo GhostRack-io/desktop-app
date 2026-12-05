@@ -2159,8 +2159,13 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 @media not all and (min-width:40em){#charges td:first-of-type{flex-basis:100%}}
 
 .evm-networks{grid-template-columns:minmax(0,1fr)}
-@media (min-width:40em){.evm-networks--billing{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:40em){.evm-networks{grid-template-columns:repeat(2,minmax(0,15rem))}}
 .choice__title .chain-pair{position:absolute;inset-block-start:var(--space-4);inset-inline-end:var(--space-4);inline-size:1.5rem;block-size:1.5rem}
+
+.tabs__link>.chain-logo,.chain-duo>.chain-logo{inline-size:1.125em;block-size:1.125em;vertical-align:-.2em}
+.chain-duo{display:inline-flex;vertical-align:-.2em}
+.chain-duo>.chain-logo{vertical-align:0}
+.chain-duo>.chain-logo+.chain-logo{margin-inline-start:-.3em}
 .chain-pair{position:relative;display:inline-block;flex:none;inline-size:1.25em;block-size:1.25em;margin-inline-end:.3em;vertical-align:-.3em}
 .chain-pair>.chain-logo--token{display:block;inline-size:100%;block-size:100%}
 .chain-pair>.chain-logo--chain{position:absolute;inset-inline-end:-.3em;inset-block-end:-.3em;inline-size:55%;block-size:55%;box-sizing:border-box;padding:.0625rem;border-radius:50%;background:var(--color-solid);box-shadow:0 0 0 var(--border) var(--color-border-strong)}
@@ -2172,13 +2177,16 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .deposit-logo>[data-logo]>.chain-logo{inline-size:1.25em;block-size:1.25em}
 .deposit-network .chain-pair{margin-inline-end:.25em;vertical-align:baseline}
 
-.evm-address{display:grid;gap:var(--space-4)}
-.evm-address__text{display:grid;align-content:start;gap:var(--space-4);min-inline-size:0}
 .evm-address__value{display:grid;gap:var(--space-2);justify-items:start;min-inline-size:0;max-inline-size:100%}
 .evm-address__value .ident code{min-inline-size:0;overflow-wrap:anywhere}
-.evm-address__qr:not([hidden]){inline-size:9rem}
-.evm-address__qr .qr{inline-size:100%}
-@media (min-width:40em){.evm-address{grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:var(--space-6)}}
+.evm-deposit__qr:not([hidden]){inline-size:12rem;max-inline-size:100%}
+.evm-selected{margin-block-end:var(--space-2)}
+.evm-selected .chain-pair{margin-inline-end:.4em}
+.evm-deposit__qr .qr{inline-size:100%}
+
+@media (min-width:48em){.evm-deposit--billing{grid-template-columns:minmax(0,31rem) auto;justify-content:start;column-gap:var(--space-8)}.evm-deposit--billing>*{grid-column:1}.evm-deposit--billing>.evm-deposit__qr{grid-column:2;grid-row:1/span 4;align-self:start;margin-block-start:1.75rem;inline-size:14rem}}
+
+@media (min-width:48em){.evm-deposit--signup{grid-template-columns:minmax(0,1fr) auto;column-gap:var(--space-6)}.evm-deposit--signup>*{grid-column:1/-1}.evm-deposit--signup>:is([data-evm-address-block],.facts){grid-column:1}.evm-deposit--signup>.evm-deposit__qr{grid-column:2;grid-row:2/span 2;align-self:start;inline-size:11rem}}
 
 .notices{gap:var(--space-3)}
 .notices__item{position:relative;display:grid;gap:var(--space-1)}
