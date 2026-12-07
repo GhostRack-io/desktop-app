@@ -2179,6 +2179,9 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 
 .evm-address__value{display:grid;gap:var(--space-2);justify-items:start;min-inline-size:0;max-inline-size:100%}
 .evm-address__value .ident code{min-inline-size:0;overflow-wrap:anywhere}
+
+.deposit-value code,.facts .deposit-value code{font-size:var(--text-md)}
+.deposit-value>.ident,.ident.deposit-value,.code-block.deposit-value{flex-wrap:nowrap}
 .evm-deposit__qr:not([hidden]){inline-size:12rem;max-inline-size:100%}
 .evm-selected{margin-block-end:var(--space-2)}
 .evm-selected .chain-pair{margin-inline-end:.4em}
