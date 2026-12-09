@@ -2282,12 +2282,18 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .host-sensors__toggle[aria-expanded=false]+div tbody tr:not([data-mark]),.host-sensors__toggle[aria-expanded=false] .host-sensors__high,.host-sensors__toggle[aria-expanded=true] .host-sensors__all{display:none}
 
 .host-offer>.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
+.host-profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:var(--space-4) var(--space-6)}
+.host-profiles .host-profile{overflow-wrap:anywhere}
 .host-more>summary{inline-size:max-content;max-inline-size:100%;cursor:pointer;font-weight:var(--weight-strong)}
 .host-more[open]>summary{margin-block-end:var(--space-2)}
-.pricing-form{inline-size:100%;max-inline-size:52rem}
-.pricing-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));align-items:start;gap:var(--space-4) var(--space-5)}
+:is(.current-prices,.host-profiles) .facts--inline dd{display:block;min-block-size:0}
+.pricing-form{inline-size:100%;max-inline-size:none}
+.pricing-row{display:flex;flex-wrap:wrap;align-items:start;gap:var(--space-4) var(--space-3)}
+.pricing-row>*{flex:1 1 min(100%,13.5rem);min-inline-size:0}
+.pricing-row>.compute-earnings{flex-basis:min(100%,18rem)}
+.pricing-row .compute-earnings label{overflow-wrap:anywhere}
 .pricing-form .unit-box{max-inline-size:13rem}
-.pricing-sla .field select{inline-size:auto;min-inline-size:14rem;max-inline-size:100%;justify-self:start}
+.pricing-sla .field select{inline-size:auto;min-inline-size:min(100%,14rem);max-inline-size:100%;justify-self:start}
 .size-preview .is-empty{color:var(--color-text)}
 .provider-tabs{margin-block-start:calc(var(--space-4) * -1)}
 
