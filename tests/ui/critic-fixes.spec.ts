@@ -261,7 +261,7 @@ test('a GitHub sign-up opens the sign-in, follows the claim and shows the new ac
   await expect(page.getByText('Waiting for GitHub',{exact:true})).toBeVisible();
   await expect(page.getByText('Trial credit left',{exact:true})).toBeVisible({timeout:10_000});
   await expect(page.getByText('$5.00',{exact:true}).first()).toBeVisible();
-  await expect(page.getByText(/Trial limits hold until you add funds/)).toBeVisible();
+  await expect(page.getByText(/Trials require a shared IP/)).toBeVisible();
   await expect(page.getByRole('button',{name:'Sign up with GitHub',exact:true})).toHaveCount(0);
   const calls=await page.evaluate(()=>(window as any).calls.map((r:any)=>r.action));
   expect(calls).toContain('github_signup');

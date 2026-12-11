@@ -58,7 +58,8 @@ test('a GitHub claim waits for the sign-in until it is created, refused or past 
   assert.deepEqual(githubStep({status:'linked',account_alias:'gh-abcdefgh'}, before, limit), {state:'linked'});
   assert.deepEqual(githubStep({status:'refused',reason:'The GitHub account had a trial.'}, before, limit), {state:'refused',reason:'The GitHub account had a trial.'});
   assert.deepEqual(githubStep({status:'refused'}, before, limit), {state:'refused',reason:'The GitHub claim was refused.'});
-  assert.match(TRIAL_LIMITS, /1 vCPU/);
+  assert.match(TRIAL_LIMITS, /shared IP/);
+  assert.match(TRIAL_LIMITS, /up to 2 vCPUs from other providers/);
 });
 test('a GitHub claim is followed past its expiry, for a whole lifetime and the exchange margin at least', () => {
   const now = Date.parse('2026-10-16T12:00:00Z'), at = seconds => new Date(now + seconds * 1000).toISOString();
