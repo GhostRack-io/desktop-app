@@ -1821,6 +1821,11 @@ html{--sticky-top:calc(var(--bar-height) + var(--border))}
 .offer-card__name{font-size:inherit;font-weight:calc(var(--weight-medium) + 50);letter-spacing:normal}
 .offer-card__name a{color:var(--color-text);text-decoration-line:none}
 .offer-card__name a:is(:hover,:focus-visible){text-decoration-line:underline}
+
+.provider-card--website .offer-card__name>a{padding-block:.25rem}
+.provider-card--website .offer-card__title>.cell-note{margin-block-start:var(--space-3)}
+.provider-card--website .cell-note>a{padding-block:.375rem;text-decoration-line:underline}
+.provider-card--website .alias+a{margin-inline-start:var(--space-2)}
 .offer-card__figure{text-align:end}
 .provider-card>.offer-card__title{grid-area:title}
 .provider-card>.offer-card__figure{grid-area:score}
