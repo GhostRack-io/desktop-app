@@ -2304,6 +2304,9 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .host-sensors__toggle[aria-expanded=false]+div tbody tr:not([data-mark]),.host-sensors__toggle[aria-expanded=false] .host-sensors__high,.host-sensors__toggle[aria-expanded=true] .host-sensors__all{display:none}
 
 .host-offer>.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
+
+[aria-labelledby=prices-title] .facts--inline dt{overflow-wrap:anywhere}
+[aria-labelledby=prices-title] .facts--inline dd{min-inline-size:max-content}
 :is(#profile-capacity,#profile-prices) tbody th{white-space:normal;overflow-wrap:anywhere}
 @media (min-width:40em){:is(#profile-capacity,#profile-prices){table-layout:fixed}}
 .host-more>summary{inline-size:max-content;max-inline-size:100%;cursor:pointer;font-weight:var(--weight-strong)}
