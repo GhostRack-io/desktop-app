@@ -1471,8 +1471,11 @@ dialog[open]{position:fixed}
 :is(.dialog__form,.dialog__body)>*{min-inline-size:0}
 .dialog__actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--space-2);margin-inline:calc(var(--space-5) * -1);padding:var(--space-3) var(--space-5);border-block-start:var(--border) solid var(--color-divider);background:var(--color-bg)}
 .nix-automation-ref{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:var(--space-4)}
-.nix-automation-limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:var(--space-4)}
+.nix-automation-limits{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
 .nix-automation-limits>.field{grid-template-columns:minmax(0,1fr)}
+
+@media (min-width:23em){.nix-automation-limits{grid-template-columns:minmax(10rem,1fr) minmax(0,1fr)}}
+@media (min-width:40em){.nix-automation-limits{grid-template-columns:minmax(10rem,1fr) repeat(3,minmax(0,1fr))}}
 @media not all and (min-width:40em){.nix-automation-ref{grid-template-columns:minmax(0,1fr)}.nix-automation-ref>.field:first-child{inline-size:min(100%,8.5rem)}}
 
 
