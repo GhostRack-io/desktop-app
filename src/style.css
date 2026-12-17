@@ -10,7 +10,8 @@
    WebKitGTK without GPU compositing blurs every shadow again in every repainted frame,
    half of a full-window frame on a large window. */
 :root {
-  --glass-lift:0 var(--border) 0 var(--color-glass-lift),var(--glass-hi);
+  /* The panels already have a chrome rim. A hard lift repeats its lower corners. */
+  --glass-lift:var(--glass-hi);
   --glass-card-lift:0 var(--border) 0 var(--color-glass-lift),var(--glass-hi);
   --glass-control-lift:0 var(--border) 0 var(--color-glass-lift-soft),var(--glass-hi);
   --glass-inner-band:0 0 #0000;
@@ -115,16 +116,16 @@ details.section:not([open])>summary { border-block-end:0; }
 
 /* Match the website's fields, including the independent file pickers. */
 .form-grid { display:grid; gap:var(--space-5); max-width:640px; min-width:0; }
+.field--compact { inline-size:max-content; max-inline-size:100%; }
 .field-local { display:grid; align-content:start; gap:var(--space-2); min-width:0; }
 .field-local label { padding-left:var(--label-pad); color:var(--color-text-secondary); font-weight:var(--weight-medium); font-size:var(--text-label); }
-.field-local :is(input,textarea,select) {
+.field-local :is(input,textarea) {
   width:100%; min-width:0; min-height:var(--control-height); padding:.375rem var(--field-pad);
   border:var(--border) solid var(--color-border-strong); background:var(--color-glass-field); box-shadow:var(--glass-inset); border-radius:var(--radius);
 }
-.field-local select option { background:var(--color-solid); color:var(--color-text); }
-.field-local :is(input,select) { height:var(--control-height); }
-.field-local :is(input,textarea,select):not(:disabled,[readonly]):hover { border-color:var(--color-text); }
-.field-local :is(input,textarea,select):is(:disabled,[readonly]) { border-color:var(--color-border); background:var(--color-surface-sunken); color:var(--color-text-muted); box-shadow:none; }
+.field-local input { height:var(--control-height); }
+.field-local :is(input,textarea):not(:disabled,[readonly]):hover { border-color:var(--color-text); }
+.field-local :is(input,textarea):is(:disabled,[readonly]) { border-color:var(--color-border); background:var(--color-surface-sunken); color:var(--color-text-muted); box-shadow:none; }
 .field-local textarea { resize:vertical; }
 .field-local small { padding-left:var(--label-pad); font-size:var(--text-sm); color:var(--color-text-muted); }
 .field-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:var(--space-5); }
@@ -155,14 +156,49 @@ details.section:not([open])>summary { border-block-end:0; }
 .field-local--short { max-width:16rem; }
 @media (min-width:80rem) { .ssh-key-table .code { white-space:nowrap; } }
 .field-local textarea.code { font-family:var(--font-mono); font-size:var(--text-xs); }
-.payout-table .memo.code { max-width:27ch; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.payout-table th,.payout-table td:nth-child(2),.payout-table td:last-child { white-space:nowrap; }
-.payout-table .btn { display:flex; width:fit-content; margin-top:var(--space-2); }
-.payout-table .badge { white-space:nowrap; }
-.operation { display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-4); padding:var(--space-4) 0; border-bottom:var(--border) solid var(--color-divider); }
+.finance-table th,.finance-table td:not(.finance-status) { white-space:nowrap; }
+.finance-table td { vertical-align:middle; padding-block:var(--space-2); }
+.finance-table .amount-cell { text-align:end; }
+.finance-table .badge { white-space:nowrap; }
+.payout-destination { display:block; max-width:22ch; overflow:hidden; text-overflow:ellipsis; }
+.operation { display:flex; justify-content:space-between; align-items:center; gap:var(--space-4); padding:var(--space-3) 0; border-bottom:var(--border) solid var(--color-divider); }
+.operations { container-type:inline-size; }
+.operations>.operation:last-child { border-bottom:0; }
 .operation>div:first-child { display:grid; gap:var(--space-2); min-width:0; }
 .operation h3 { font-size:var(--text-md); }
 .operation .toolbar-row { justify-content:flex-end; }
+.operation--payment {
+  display:grid; gap:var(--space-2);
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-areas:"type amount" "details details" "status actions";
+}
+.operation--payment h3 { grid-area:type; }
+.operation__amount { grid-area:amount; text-align:end; font-variant-numeric:tabular-nums; }
+.operation__details { grid-area:details; display:flex; flex-wrap:wrap; column-gap:var(--space-3); }
+.operation--payment>.badge { grid-area:status; }
+.operation--payment>.toolbar-row { grid-area:actions; }
+@container (width < 38rem) {
+  .operation--payment:has(.toolbar-row>.btn+.btn) {
+    grid-template-areas:"type amount" "details details" "status status" "actions actions";
+  }
+  .operation--payment:has(.toolbar-row>.btn+.btn)>.toolbar-row { justify-content:flex-start; }
+}
+@container (min-width:38rem) {
+  .operation--payment {
+    grid-template-columns:minmax(0,1fr) max-content minmax(7.5rem,auto) 11rem;
+    grid-template-areas:"type amount status actions" "details details details actions";
+  }
+}
+@container (min-width:65rem) {
+  .operation--payment {
+    grid-template-columns:minmax(9rem,1fr) 10.5rem 11rem 7rem 7rem 6.5rem 11rem;
+    grid-template-areas:"type amount date transaction confirmations status actions";
+  }
+  .operation__details { display:contents; }
+  .operation__date { grid-area:date; margin-inline-start:var(--space-2); }
+  .operation__transaction { grid-area:transaction; }
+  .operation__confirmations { grid-area:confirmations; }
+}
 .error-inline { color:var(--color-danger-text); font-size:var(--text-sm); }
 .notice-local { border:var(--border) solid var(--color-border); border-left:var(--rule-signal) solid var(--color-accent); border-radius:var(--radius); background:var(--color-solid); padding:var(--space-4); display:grid; gap:var(--space-2); font-size:var(--text-md); }
 .notice-local.warning { border-left-color:var(--color-warning); background:var(--color-warning-surface); }
@@ -194,7 +230,6 @@ dialog[data-layout=payment] .payment-address .code { white-space:nowrap; word-br
 @media(min-width:1001px) and (max-height:1040px) {
   #main[data-view=home] { padding-bottom:var(--space-5); gap:var(--space-5); }
   #main[data-view=home] .empty { padding-block:var(--space-4); }
-  #main[data-view=home] .operation { padding-block:var(--space-3); }
 }
 @media(max-width:1000px) {
   .desktop-frame { grid-template-columns:185px minmax(0,1fr); }

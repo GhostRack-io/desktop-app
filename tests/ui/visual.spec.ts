@@ -32,6 +32,85 @@ for (const theme of ['light', 'dark']) test(`receiving address picker fits besid
   }
 });
 
+for (const theme of ['light', 'dark']) test(`Settings dropdowns fit their options in ${theme} mode`, async ({ page }) => {
+  const state = structuredClone(fixture);
+  state.settings.theme = theme;
+  const walletPath = '/home/operator/wallets/discovered-wallet.dat';
+  state.wallets.data = { wallets: [
+    { wallet_file: walletPath, fingerprint: '4294967295', address },
+    { wallet_file: '/home/operator/wallets/locked.dat', fingerprint: '1234567890' },
+  ] };
+  await openDesktop(page, state);
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
+  const wallets = page.getByRole('combobox', { name: 'Discovered wallets' });
+  const themes = page.getByRole('combobox', { name: 'Theme', exact: true });
+  await wallets.selectOption(walletPath);
+  await expect(page.getByLabel('MMX wallet file', { exact: true })).toHaveValue(walletPath);
+  await themes.selectOption('system');
+
+  await mkdir(shots, { recursive: true });
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const picker of [wallets, themes]) {
+      const { fieldWidth, availableWidth, appearance } = await picker.evaluate(select => {
+        const section = select.closest('section')!;
+        const style = getComputedStyle(section);
+        return {
+          fieldWidth: select.getBoundingClientRect().width,
+          availableWidth: section.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
+          appearance: getComputedStyle(select).appearance,
+        };
+      });
+      expect(appearance).toBe('none');
+      expect(fieldWidth).toBeLessThanOrEqual(availableWidth);
+      if (picker === themes || width === 1440) expect(fieldWidth).toBeLessThan(availableWidth);
+    }
+    await page.locator('#settings-form').screenshot({ path: `${shots}/settings-pickers-${theme}-${width}.png` });
+  }
+  await page.getByRole('button', { name: 'Save settings' }).click();
+  await expect(page.getByRole('status')).toContainText('Settings saved');
+  await expect(themes).toHaveValue('system');
+});
+
+for (const theme of ['light', 'dark']) test(`payment, deposit and payout rows fit compact columns in ${theme} mode`, async ({ page }) => {
+  const state = structuredClone(fixture);
+  state.settings.theme = theme;
+  const transactionId = 'ba'.repeat(32);
+  const timestamp = '2026-12-15T21:56:12Z';
+  (state.operations as unknown[]).push(
+    { id: 'confirmed', kind: 'top_up', state: 'included', transaction_id: transactionId, created_at: Date.parse(timestamp) / 1000, review: { amount: '500' }, confirmations: 10 },
+    { id: 'pending', kind: 'send', state: 'pending', transaction_id: 'cd'.repeat(32), created_at: Date.parse(timestamp) / 1000, review: { amount: '0.000001' }, confirmations: 2 },
+  );
+  state.deposits.data = { items: [
+    { transaction_id: transactionId, observed_at: timestamp, amount_mmx_atomic: '10000000000', amount_microusd: '500000000', state: 'credited' },
+  ] };
+  state.provider_balance.data = { pending_payout_microusd: '0', on_the_way_mmx_atomic: '0', available_payout_mmx_atomic: '0', payout_address: address };
+  state.payouts.data = [
+    { payout_id: 'confirmed', requested_at: timestamp, destination_address: address, amount_mmx_atomic: '1356412160', state: 'confirmed', chain_transaction_id: transactionId },
+  ];
+  await openDesktop(page, state);
+  await mkdir(shots, { recursive: true });
+  for (const [view, title] of [['Overview', 'Recent activity'], ['Wallet', 'Saved payments'], ['Account', 'GhostRack deposits'], ['Payouts', 'Payout history']]) {
+    await page.getByRole('link', { name: view, exact: true }).click();
+    const panel = page.locator('section').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+    const row = panel.locator('.operation, tbody tr').last();
+    await expect(row).toBeVisible();
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      if (width === 1440) await expect.poll(async () => (await row.boundingBox())?.height ?? Infinity).toBeLessThan(60);
+      if (width === 390 && (view === 'Overview' || view === 'Wallet')) {
+        const pending = panel.locator('.operation').first();
+        await expect.poll(async () => (await pending.locator('h3').boundingBox())?.height ?? Infinity).toBeLessThan(48);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await panel.screenshot({ path: `${shots}/compact-${view.toLowerCase()}-${theme}-${width}.png` });
+    }
+  }
+  const checkStatus = page.getByRole('region', { name: 'Payout history' }).getByRole('button', { name: 'Check status' });
+  await checkStatus.click();
+  await expect(checkStatus).toBeFocused();
+});
+
 test('review desktop pages and long paths at common window sizes',async({page})=>{
   await mkdir(shots,{recursive:true});
   const state=structuredClone(fixture);
