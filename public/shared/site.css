@@ -2322,7 +2322,11 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 @media (min-width:40em){:is(#profile-capacity,#profile-prices){table-layout:fixed}}
 .host-more>summary{inline-size:max-content;max-inline-size:100%;cursor:pointer;font-weight:var(--weight-strong)}
 .host-more[open]>summary{margin-block-end:var(--space-2)}
-.pricing-terms{padding:var(--space-3);border:var(--border) solid var(--color-divider);border-radius:var(--radius);background:var(--color-glass-well)}
+
+.pricing-terms,:is([aria-labelledby=capacity-details-title],[aria-labelledby=sizes-title]) .host-tables .section{border:var(--border) solid var(--color-divider);border-radius:var(--radius);background:var(--color-glass-well)}
+:is([aria-labelledby=capacity-details-title],[aria-labelledby=sizes-title]) .host-tables .section{--glass-head:none;box-shadow:none}
+:is([aria-labelledby=capacity-details-title],[aria-labelledby=sizes-title]) .host-tables .section::before,:is([aria-labelledby=capacity-details-title],[aria-labelledby=sizes-title]) .host-tables .section::after{content:none}
+.pricing-terms{padding:var(--space-3)}
 .pricing-terms>.facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:var(--space-3)}
 .pricing-terms>.facts>div{grid-template-columns:minmax(0,1fr);gap:var(--space-1);padding:0;border:0}
 .pricing-form{inline-size:100%;max-inline-size:none;gap:var(--space-4)}
