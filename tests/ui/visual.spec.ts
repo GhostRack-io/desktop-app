@@ -32,7 +32,7 @@ for (const theme of ['light', 'dark']) test(`receiving address picker fits besid
   }
 });
 
-for (const theme of ['light', 'dark']) test(`Settings dropdowns fit their options in ${theme} mode`, async ({ page }) => {
+for (const theme of ['light', 'dark']) test(`Discovered wallets spans the form and Theme stays compact in ${theme} mode`, async ({ page }) => {
   const state = structuredClone(fixture);
   state.settings.theme = theme;
   const walletPath = '/home/operator/wallets/discovered-wallet.dat';
@@ -62,8 +62,8 @@ for (const theme of ['light', 'dark']) test(`Settings dropdowns fit their option
         };
       });
       expect(appearance).toBe('none');
-      expect(fieldWidth).toBeLessThanOrEqual(availableWidth);
-      if (picker === themes || width === 1440) expect(fieldWidth).toBeLessThan(availableWidth);
+      if (picker === wallets) expect(fieldWidth).toBeCloseTo(availableWidth, 0);
+      else expect(fieldWidth).toBeLessThan(availableWidth);
     }
     await page.locator('#settings-form').screenshot({ path: `${shots}/settings-pickers-${theme}-${width}.png` });
   }
