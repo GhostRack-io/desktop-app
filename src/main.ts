@@ -210,7 +210,23 @@ function walletView() {
 function receiveView() {
   const addresses = walletData('addresses')?.addresses || [];
   if (!addresses.length) return `<div class="empty">${walletNeedsPassphrase() ? `<h3>Unlock your wallet.</h3><p>Enter its derivation passphrase to display addresses.</p>${button('Unlock wallet','unlock',true)}` : `<h3>Receiving address unavailable.</h3>${button('Refresh','refresh')}`}${errorLine(snapshot.wallet.addresses)}</div>`;
-  return `<div class="receive-grid"><div class="panel address-box"><span class="eyebrow">YOUR RECEIVING ADDRESS</span><p id="receive-address" class="address-text">${e(addresses[0])}</p><div class="toolbar-row">${button('Copy address','copy-address',true)}${addresses.length > 1 ? `<select id="receive-select" aria-label="Receiving address">${addresses.map((a:string,i:number) => `<option value="${e(a)}">Address ${i+1}</option>`).join('')}</select>` : ''}</div><p class="quiet">Send MMX to this address. A memo is optional for ordinary transfers. The QR contains the address only.</p>${field('Requested amount (optional)','receive-amount','','text')}${field('Requested memo (optional)','receive-memo','','text')}<div class="toolbar-row">${button('Copy payment details','copy-receive')}</div></div><div class="qr-wrap"><canvas id="receive-qr" aria-label="Receiving address QR code"></canvas></div></div>`;
+  return `<div class="receive-grid">
+    <div class="panel address-box">
+      <span class="eyebrow">YOUR RECEIVING ADDRESS</span>
+      <p id="receive-address" class="address-text">${e(addresses[0])}</p>
+      <div class="toolbar-row">
+        ${addresses.length > 1 ? `<div class="field"><select id="receive-select" aria-label="Receiving address">
+          ${addresses.map((a: string, i: number) => `<option value="${e(a)}">Address ${i + 1}</option>`).join('')}
+        </select></div>` : ''}
+        ${button('Copy address','copy-address',true)}
+      </div>
+      <p class="quiet">Send MMX to this address. A memo is optional for ordinary transfers. The QR contains the address only.</p>
+      ${field('Requested amount (optional)','receive-amount','','text')}
+      ${field('Requested memo (optional)','receive-memo','','text')}
+      <div class="toolbar-row">${button('Copy payment details','copy-receive')}</div>
+    </div>
+    <div class="qr-wrap"><canvas id="receive-qr" aria-label="Receiving address QR code"></canvas></div>
+  </div>`;
 }
 function historyView() {
   const rows = walletData('history')?.history || [];

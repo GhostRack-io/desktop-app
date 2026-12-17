@@ -2,6 +2,36 @@ import { test, expect } from '@playwright/test';
 import { address, fixture, openDesktop } from './fixtures';
 import { mkdir } from 'node:fs/promises';
 const shots='artifacts/visual-review';
+
+for (const theme of ['light', 'dark']) test(`receiving address picker fits beside Copy address in ${theme} mode`, async ({ page }) => {
+  const state = structuredClone(fixture);
+  state.settings.theme = theme;
+  const addresses = Array.from({ length: 10 }, (_, index) => address.slice(0, -1) + index);
+  state.wallet.addresses.data = { addresses };
+  await openDesktop(page, state);
+  await page.getByRole('link', { name: 'Wallet', exact: true }).click();
+  await page.getByRole('tab', { name: 'Receive' }).click();
+  const picker = page.getByRole('combobox', { name: 'Receiving address' });
+  const copy = page.getByRole('button', { name: 'Copy address', exact: true });
+  const qr = page.locator('#receive-qr');
+  await expect(qr).toHaveAttribute('width', '200');
+  const firstQr = await qr.evaluate(canvas => (canvas as HTMLCanvasElement).toDataURL());
+  await picker.selectOption({ label: 'Address 10' });
+  await expect(page.locator('#receive-address')).toHaveText(addresses[9]);
+  await expect.poll(() => qr.evaluate(canvas => (canvas as HTMLCanvasElement).toDataURL())).not.toBe(firstQr);
+
+  await mkdir(shots, { recursive: true });
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const pickerBox = (await picker.boundingBox())!;
+    const copyBox = (await copy.boundingBox())!;
+    expect(pickerBox.x + pickerBox.width).toBeLessThan(copyBox.x);
+    expect(Math.abs(pickerBox.y - copyBox.y)).toBeLessThan(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.locator('.address-box').screenshot({ path: `${shots}/receive-picker-${theme}-${width}.png` });
+  }
+});
+
 test('review desktop pages and long paths at common window sizes',async({page})=>{
   await mkdir(shots,{recursive:true});
   const state=structuredClone(fixture);

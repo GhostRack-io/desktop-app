@@ -117,13 +117,13 @@ details.section:not([open])>summary { border-block-end:0; }
 .form-grid { display:grid; gap:var(--space-5); max-width:640px; min-width:0; }
 .field-local { display:grid; align-content:start; gap:var(--space-2); min-width:0; }
 .field-local label { padding-left:var(--label-pad); color:var(--color-text-secondary); font-weight:var(--weight-medium); font-size:var(--text-label); }
-.field-local :is(input,textarea,select),#receive-select {
+.field-local :is(input,textarea,select) {
   width:100%; min-width:0; min-height:var(--control-height); padding:.375rem var(--field-pad);
   border:var(--border) solid var(--color-border-strong); background:var(--color-glass-field); box-shadow:var(--glass-inset); border-radius:var(--radius);
 }
-.field-local select option,#receive-select option { background:var(--color-solid); color:var(--color-text); }
-.field-local :is(input,select),#receive-select { height:var(--control-height); }
-.field-local :is(input,textarea,select):not(:disabled,[readonly]):hover,#receive-select:hover { border-color:var(--color-text); }
+.field-local select option { background:var(--color-solid); color:var(--color-text); }
+.field-local :is(input,select) { height:var(--control-height); }
+.field-local :is(input,textarea,select):not(:disabled,[readonly]):hover { border-color:var(--color-text); }
 .field-local :is(input,textarea,select):is(:disabled,[readonly]) { border-color:var(--color-border); background:var(--color-surface-sunken); color:var(--color-text-muted); box-shadow:none; }
 .field-local textarea { resize:vertical; }
 .field-local small { padding-left:var(--label-pad); font-size:var(--text-sm); color:var(--color-text-muted); }

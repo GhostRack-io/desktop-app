@@ -94,7 +94,7 @@ test('what stays in place over the content is opaque, and hover moves no text', 
   const background = selector => /(?:^|;)\s*background:\s*([^;]+)/.exec(rules.find(([name]) => name === selector)?.[1] ?? '')?.[1].trim();
   const fills = {
     dialog: 'var(--color-solid)', '#toast': 'var(--color-solid)',
-    '.field-local select option,#receive-select option': 'var(--color-solid)',
+    '.field-local select option': 'var(--color-solid)',
     '.desktop-bar': 'var(--glass-bar)', '.desktop-sidebar': 'var(--color-glass-bar-end)',
   };
   for (const [selector, fill] of Object.entries(fills)) assert.equal(background(selector), fill, selector);
