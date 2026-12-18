@@ -37,3 +37,16 @@ export function topUpUsd(amount: unknown, rate: unknown): string | null {
 }
 export function memoBytes(text: string): number { return new TextEncoder().encode(text).length; }
 export function escape(text: unknown): string { return String(text ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]!)); }
+/** A new instance's charges as label and value, the setup fee only when there is one. Traffic is priced per TB (10^12 bytes) in the `_per_tib` field. */
+export function offeringPriceFacts(offering: any, operation: any): [string, string][] {
+  const network = (offering.network_prices || []).find((p: any) => p.gateway_tier === (operation.gateway_tier ?? null));
+  return [
+    ['Creation charge', usdExact(offering.instance_creation_charge_microusd)],
+    ...(/^[1-9]\d*$/.test(String(network?.setup_fee_microusd ?? '')) ? [['Setup fee', usdExact(network.setup_fee_microusd)] as [string, string]] : []),
+    ['Balance reserved', usdExact(offering.balance_reservation_microusd)],
+    ['Base / 30-day month', usdExact(offering.base_price_microusd_per_month)],
+    ['At full CPU use / month', usdExact(offering.full_utilization_price_microusd_per_month)],
+    ['Gateway base / month', usdExact(network?.gateway_base_charge_microusd_per_month)],
+    ['Traffic / TB', usdExact(network?.combined_microusd_per_tib)],
+  ];
+}

@@ -5,7 +5,7 @@ import { listen } from '@tauri-apps/api/event';
 import { open, save } from '@tauri-apps/plugin-dialog';
 import { writeText } from '@tauri-apps/plugin-clipboard-manager';
 import QRCode from 'qrcode';
-import { usd, usdExact, usdRate, mmx, topUpUsd, memoBytes, escape as e } from './money';
+import { usd, usdExact, usdRate, mmx, topUpUsd, memoBytes, offeringPriceFacts, escape as e } from './money';
 import { accountState, historyLabel, paymentNeedsUpdate, payoutNeedsUpdate, payoutLabel, payoutNote, websitePasswordState, passwordExpiryDays, githubLabel, githubStep, githubWaitLimit, SIGNUP_AGREEMENT, TRIAL_LIMITS } from './workflows';
 
 type Json = any;
@@ -614,6 +614,5 @@ function depositsView() {
     </tr>`).join('')}</tbody></table></div>`}</section>`;
 }
 function offeringPrices(offering:Json, operation:Json) {
-  const network=(offering.network_prices || []).find((p:Json)=>p.gateway_tier === (operation.gateway_tier ?? null));
-  return `<section class="stack"><h3 class="section-title">New instance charges</h3><dl class="facts-list">${fact('Creation charge',usdExact(offering.instance_creation_charge_microusd))}${/^[1-9]\d*$/.test(String(network?.setup_fee_microusd ?? '')) ? fact('Setup fee',usdExact(network.setup_fee_microusd)) : ''}${fact('Balance reserved',usdExact(offering.balance_reservation_microusd))}${fact('Base / 30-day month',usdExact(offering.base_price_microusd_per_month))}${fact('At full CPU use / month',usdExact(offering.full_utilization_price_microusd_per_month))}${fact('Gateway base / month',usdExact(network?.gateway_base_charge_microusd_per_month))}${fact('Traffic / TB',usdExact(network?.combined_microusd_per_tib))}</dl><p class="quiet">Gateway placement can add a reservation and charges. Review its selected tier and location on the website.</p></section>`;
+  return `<section class="stack"><h3 class="section-title">New instance charges</h3><dl class="facts-list">${offeringPriceFacts(offering,operation).map(([label,value])=>fact(label,value)).join('')}</dl><p class="quiet">Gateway placement can add a reservation and charges. Review its selected tier and location on the website.</p></section>`;
 }

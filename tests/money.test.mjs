@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import ts from 'typescript';
 const source = await fs.readFile(new URL('../src/money.ts',import.meta.url),'utf8');
 const js = ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
-const { usd,usdExact,mmx,topUpUsd,usdRate,memoBytes,escape } = await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+const { usd,usdExact,mmx,topUpUsd,usdRate,memoBytes,escape,offeringPriceFacts } = await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
 test('money stays exact above the JavaScript integer boundary',()=>{
   assert.equal(mmx('9007199254740993'),'9007199254.740993');
   assert.equal(mmx('1'),'0.000001');
@@ -33,4 +33,14 @@ test('conversion rates print exactly without floating point',()=>{
   assert.equal(usdRate('1234.5'),'$1,234.50');
   assert.equal(usdRate(null),'—');
   assert.equal(usdRate('1e3'),'—');
+});
+test('a new instance\'s charges price traffic per TB',()=>{
+  const offering={instance_creation_charge_microusd:'10000',balance_reservation_microusd:'2000000',base_price_microusd_per_month:'5000000',full_utilization_price_microusd_per_month:'9000000',
+    network_prices:[{gateway_tier:null,setup_fee_microusd:'0',gateway_base_charge_microusd_per_month:'1000000',combined_microusd_per_tib:'5000000'},{gateway_tier:'dedicated',setup_fee_microusd:'3000000',combined_microusd_per_tib:'7500000'}]};
+  assert.deepEqual(offeringPriceFacts(offering,{}),[
+    ['Creation charge','$0.01'],['Balance reserved','$2.00'],['Base / 30-day month','$5.00'],['At full CPU use / month','$9.00'],['Gateway base / month','$1.00'],['Traffic / TB','$5.00'],
+  ]);
+  const dedicated=offeringPriceFacts(offering,{gateway_tier:'dedicated'});
+  assert.deepEqual(dedicated[1],['Setup fee','$3.00']);
+  assert.deepEqual(dedicated.at(-1),['Traffic / TB','$7.50']);
 });
