@@ -1988,7 +1988,9 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .workload-performance{min-inline-size:min(100%,8.25rem)}
 .workload-ip{min-inline-size:min(100%,9rem)}
 .workload-location{flex:none;inline-size:14rem;max-inline-size:100%}
-.workload-custom .field{inline-size:9rem}
+.workload-form[data-workload-custom] :is(.workload-type,.workload-performance,.workload-ip){min-inline-size:auto}
+.workload-form[data-workload-custom] .workload-location{inline-size:auto;min-inline-size:min(100%,11rem)}
+.workload-custom .field{inline-size:8rem}
 .workload-actions{display:flex;flex-wrap:wrap;align-items:start;inline-size:max-content;max-inline-size:100%;gap:var(--space-3) var(--space-4)}
 .workload-actions>.field{flex-shrink:0}
 .workload-actions>.toolbar{padding-block-start:calc(var(--text-label) * var(--leading) + var(--space-2))}
