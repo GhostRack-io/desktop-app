@@ -1945,7 +1945,7 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .workload-form>.toolbar{align-self:flex-end}
 .workload-type{min-inline-size:min(100%,10rem)}
 .workload-ip{min-inline-size:min(100%,9rem)}
-.workload-location{min-inline-size:min(100%,13rem)}
+.workload-location{min-inline-size:min(100%,14rem)}
 .workload-custom .field{inline-size:9rem}
 .workload-custom-end{display:flex;align-items:start;gap:var(--space-4)}
 .workload-custom-end>.field{flex-shrink:0}
