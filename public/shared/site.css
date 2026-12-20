@@ -1936,6 +1936,12 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 @media (min-width:64em){.about-rail p{max-inline-size:17rem}}
 .about-section p:not(.note){color:var(--color-text-secondary)}
 
+.workload-estimates__main{display:grid;gap:var(--space-4);min-inline-size:0}
+.workload-form{max-inline-size:none;gap:var(--space-3)}
+.workload-fields{display:flex;flex-wrap:wrap;align-items:start;gap:var(--space-3) var(--space-4)}
+.workload-fields>.field,.workload-size{max-inline-size:100%}
+.workload-custom>.field{inline-size:9rem}
+
 .legal{display:grid;gap:var(--space-6);max-inline-size:var(--measure);padding:var(--space-5);border:var(--border) solid var(--color-glass-bar-edge);background:var(--color-surface-raised);box-shadow:var(--glass-card-lift);border-radius:var(--radius)}
 .legal section{display:grid;gap:var(--space-3)}
 .legal section>ul{display:grid;gap:var(--space-2);margin:0;padding-inline-start:1.25rem}
@@ -2092,7 +2098,6 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .messages{display:grid;gap:var(--space-1);margin:0;padding:0;list-style:none}
 .messages>li{white-space:pre-wrap;overflow-wrap:anywhere}
 .settings-form,.job-head{display:grid;gap:var(--space-4)}
-.page>[data-live=job]{display:contents}
 .settings-form{justify-items:start}
 .vpn-settings select{min-inline-size:18rem;max-inline-size:100%}
 
@@ -2115,7 +2120,7 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .settings-more--kept[open]>summary+*{margin-block-start:var(--space-3)}
 .settings-more>:is(.form,form:not(.flow)){padding:var(--space-4) var(--space-5);border:var(--border) solid var(--color-divider);background:var(--color-glass-well);box-shadow:var(--glass-inset);border-radius:var(--radius)}
 @media not all and (min-width:40em){.settings-more>:is(.form,form:not(.flow)){padding-inline:var(--space-4)}}
-.settings-form>.action:is([data-action="instance.upgrade"],[data-action="instance.reinstall"]),.action:is([data-action="instance.upgrade"],[data-action="instance.reinstall"])>.settings-more{inline-size:100%;min-inline-size:0}
+.settings-form>.action[data-action="instance.upgrade"],.action[data-action="instance.upgrade"]>.settings-more{inline-size:100%;min-inline-size:0}
 .action[data-action="instance.upgrade"]>.settings-more>.form{max-inline-size:none}
 .choices--wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr))}
 
