@@ -1948,6 +1948,7 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .workload-location{min-inline-size:min(100%,13rem)}
 .workload-custom>.field{inline-size:9rem}
 .workload-score{display:inline-block;max-inline-size:100%;overflow-wrap:anywhere}
+@media not all and (min-width:40em){#workload-results tbody th{min-inline-size:min(100%,7rem)}}
 
 .legal{display:grid;gap:var(--space-6);max-inline-size:var(--measure);padding:var(--space-5);border:var(--border) solid var(--color-glass-bar-edge);background:var(--color-surface-raised);box-shadow:var(--glass-card-lift);border-radius:var(--radius)}
 .legal section{display:grid;gap:var(--space-3)}
