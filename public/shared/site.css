@@ -1991,6 +1991,8 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .workload-form[data-workload-custom] :is(.workload-type,.workload-performance,.workload-ip){min-inline-size:auto}
 .workload-form[data-workload-custom] .workload-location{inline-size:auto;min-inline-size:min(100%,11rem)}
 .workload-custom .field{inline-size:8rem}
+.workload-custom .field--invalid{inline-size:calc(8rem + var(--space-3) + var(--rule-signal))}
+.workload-custom .field__label{display:flex;align-items:center;block-size:calc(var(--text-label) * var(--leading))}
 .workload-actions{display:flex;flex-wrap:wrap;align-items:start;inline-size:max-content;max-inline-size:100%;gap:var(--space-3) var(--space-4)}
 .workload-actions>.field{flex-shrink:0}
 .workload-actions>.toolbar{padding-block-start:calc(var(--text-label) * var(--leading) + var(--space-2))}
@@ -2003,9 +2005,11 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
   :root:not(.js) .workload-filters .workload-actions{flex-direction:column}
   :root:not(.js) .workload-filters .workload-actions>.toolbar{padding-block-start:0}
 }
-@media not all and (min-width:23em){
-  :root:not(.js) .workload-custom .workload-actions{flex-direction:column}
-  :root:not(.js) .workload-custom .workload-actions>.toolbar{padding-block-start:0}
+@media not all and (min-width:30em){
+  .workload-form>.workload-custom{display:grid;flex-basis:100%;grid-template-columns:repeat(2,minmax(0,8rem))}
+  .workload-custom .field{inline-size:auto;max-inline-size:none}
+  .workload-custom .workload-actions{display:contents}
+  .workload-custom .workload-actions>.toolbar{grid-column:1 / -1;padding-block-start:0}
 }
 .workload-score{display:inline-block;max-inline-size:100%;overflow-wrap:anywhere}
 .lowest-price{color:var(--color-success-text)}
