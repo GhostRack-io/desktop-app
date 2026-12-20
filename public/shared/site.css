@@ -1682,7 +1682,7 @@ html{--sticky-top:calc(var(--bar-height) + var(--border))}
 .filters__more[open]>summary::after{margin-block-start:.1875rem;transform:rotate(-135deg)}
 .filters__advanced{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));align-items:end;gap:var(--space-3);margin-block-start:var(--space-3)}
 
-@media (min-width:80em){:is(.offer-list>.filters,.offer-list>.filters>.filters__body){grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) repeat(3,minmax(0,.8fr)) auto}}
+@media (min-width:80em){:is(.offer-list>.filters,.offer-list>.filters>.filters__body){grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) repeat(5,minmax(0,.8fr)) auto}}
 @media (min-width:48em){@media not all and (min-width:80em){
 :is(.offer-list>.filters,.offer-list>.filters>.filters__body){grid-template-columns:repeat(4,minmax(0,1fr))}
 :is(.offer-list>.filters,.offer-list>.filters>.filters__body)>:is(.field,.flag-select):first-child{grid-column:span 2}
