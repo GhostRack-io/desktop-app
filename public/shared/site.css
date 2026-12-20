@@ -1946,7 +1946,10 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .workload-type{min-inline-size:min(100%,10rem)}
 .workload-ip{min-inline-size:min(100%,9rem)}
 .workload-location{min-inline-size:min(100%,13rem)}
-.workload-custom>.field{inline-size:9rem}
+.workload-custom .field{inline-size:9rem}
+.workload-custom-end{display:flex;align-items:start;gap:var(--space-4)}
+.workload-custom-end>.field{flex-shrink:0}
+.workload-custom-end>.toolbar{padding-block-start:calc(var(--text-label) * var(--leading) + var(--space-2))}
 .workload-score{display:inline-block;max-inline-size:100%;overflow-wrap:anywhere}
 @media not all and (min-width:40em){#workload-results tbody th{min-inline-size:min(100%,7rem)}}
 
