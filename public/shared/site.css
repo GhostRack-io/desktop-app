@@ -1656,7 +1656,7 @@ html{--sticky-top:calc(var(--bar-height) + var(--border))}
 
 
 
-.key-points{display:flex;flex-wrap:wrap;row-gap:var(--space-3);padding:.625rem .25rem;border:var(--border) solid var(--color-glass-hairline);background:var(--glass-card);box-shadow:var(--glass-card-lift);border-radius:var(--radius)}
+.key-points{display:flex;padding:.625rem .25rem;border:var(--border) solid var(--color-glass-hairline);background:var(--glass-card);box-shadow:var(--glass-card-lift);border-radius:var(--radius)}
 .key-points li{padding-inline:var(--space-5);border-inline-start:var(--border) solid var(--color-border)}
 .key-points li:first-child{border-inline-start:0}
 .key-points b{display:block;font-size:var(--text-md);font-weight:var(--weight-strong);line-height:1.3;white-space:nowrap}
