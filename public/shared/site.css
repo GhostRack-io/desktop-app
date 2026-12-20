@@ -1942,8 +1942,9 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .workload-estimates>summary::after{content:"";flex:none;inline-size:.5rem;block-size:.5rem;margin-inline-end:.125rem;border:solid currentColor;border-width:0 .125rem .125rem 0;transform:translateY(-.125rem) rotate(45deg)}
 .workload-estimates[open]>summary::after{transform:translateY(.125rem) rotate(-135deg)}
 .section.workload-estimates:not([open])>summary{border-block-end:0;border-radius:calc(var(--radius) - var(--border))}
-.workload-estimates__meta{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4)}
+.workload-estimates__meta:empty{display:none}
 .workload-estimates__main{display:grid;gap:var(--space-4);min-inline-size:0}
+.workload-estimates tbody th>svg{inline-size:1.25em;block-size:1.25em;margin-inline-end:var(--space-2);vertical-align:-.25em}
 .workload-form{display:flex;flex-wrap:wrap;align-items:flex-start;max-inline-size:none;gap:var(--space-3) var(--space-4)}
 .workload-fields{display:flex;flex-wrap:wrap;align-items:start;gap:var(--space-3) var(--space-4)}
 .workload-fields,.workload-fields>*{max-inline-size:100%}
