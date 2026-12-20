@@ -596,7 +596,7 @@ main:focus{outline:none}
 
 :is(.tile__note,.block__meta,.balance-strip__note) a:not(.btn){font-weight:var(--weight-medium)}
 
-.page-header__aside{min-inline-size:0}
+.page-header__aside{align-self:flex-start;min-inline-size:0}
 .page-header__title-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) .875rem}
 
 .eyebrow{display:flex;align-items:center;gap:var(--space-2)}
@@ -1661,7 +1661,7 @@ html{--sticky-top:calc(var(--bar-height) + var(--border))}
 .key-points li:first-child{border-inline-start:0}
 .key-points b{display:block;font-size:var(--text-md);font-weight:var(--weight-strong);line-height:1.3;white-space:nowrap}
 .key-points span{display:block;margin-block-start:.125rem;color:var(--color-text-muted);font-size:var(--text-sm);line-height:1.4}
-@media not all and (min-width:75em){.key-points li{padding-inline:var(--space-4)}}
+@media not all and (min-width:87em){.key-points li{padding-inline:var(--space-4)}}
 @media not all and (min-width:48em){
 .key-points{flex-direction:column;gap:.375rem;padding-inline:var(--space-4)}
 .key-points li{padding:0;border:0}
@@ -1952,11 +1952,24 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .workload-type{min-inline-size:min(100%,10rem)}
 .workload-performance{min-inline-size:min(100%,8.25rem)}
 .workload-ip{min-inline-size:min(100%,9rem)}
-.workload-location{min-inline-size:min(100%,14rem)}
+.workload-location{flex:none;inline-size:14rem;max-inline-size:100%}
 .workload-custom .field{inline-size:9rem}
-.workload-actions{display:flex;flex-wrap:wrap;align-items:start;gap:var(--space-3) var(--space-4)}
+.workload-actions{display:flex;flex-wrap:wrap;align-items:start;inline-size:max-content;max-inline-size:100%;gap:var(--space-3) var(--space-4)}
 .workload-actions>.field{flex-shrink:0}
 .workload-actions>.toolbar{padding-block-start:calc(var(--text-label) * var(--leading) + var(--space-2))}
+
+@media not all and (min-width:23.5em){
+  .workload-filters .workload-actions{flex-direction:column}
+  .workload-filters .workload-actions>.toolbar{padding-block-start:0}
+}
+@media not all and (min-width:28.5em){
+  :root:not(.js) .workload-filters .workload-actions{flex-direction:column}
+  :root:not(.js) .workload-filters .workload-actions>.toolbar{padding-block-start:0}
+}
+@media not all and (min-width:23em){
+  :root:not(.js) .workload-custom .workload-actions{flex-direction:column}
+  :root:not(.js) .workload-custom .workload-actions>.toolbar{padding-block-start:0}
+}
 .workload-score{display:inline-block;max-inline-size:100%;overflow-wrap:anywhere}
 @media not all and (min-width:40em){#workload-results tbody th{min-inline-size:min(100%,7rem)}}
 
