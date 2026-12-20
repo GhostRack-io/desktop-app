@@ -1971,6 +1971,8 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
   :root:not(.js) .workload-custom .workload-actions>.toolbar{padding-block-start:0}
 }
 .workload-score{display:inline-block;max-inline-size:100%;overflow-wrap:anywhere}
+.lowest-price{color:var(--color-success-text)}
+.workload-estimates .tile__value{font-size:var(--text-lg)}
 @media not all and (min-width:40em){#workload-results tbody th{min-inline-size:min(100%,7rem)}}
 
 .legal{display:grid;gap:var(--space-6);max-inline-size:var(--measure);padding:var(--space-5);border:var(--border) solid var(--color-glass-bar-edge);background:var(--color-surface-raised);box-shadow:var(--glass-card-lift);border-radius:var(--radius)}
