@@ -1949,15 +1949,14 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .workload-fields,.workload-fields>*{max-inline-size:100%}
 .workload-form:not([data-workload-custom])>.workload-filters,.workload-form>.workload-custom{display:contents}
 .workload-form[data-workload-custom]>.workload-filters{flex-basis:100%}
-.workload-form>.toolbar{align-self:flex-end}
 .workload-type{min-inline-size:min(100%,10rem)}
 .workload-performance{min-inline-size:min(100%,8.25rem)}
 .workload-ip{min-inline-size:min(100%,9rem)}
 .workload-location{min-inline-size:min(100%,14rem)}
 .workload-custom .field{inline-size:9rem}
-.workload-custom-end{display:flex;align-items:start;gap:var(--space-4)}
-.workload-custom-end>.field{flex-shrink:0}
-.workload-custom-end>.toolbar{padding-block-start:calc(var(--text-label) * var(--leading) + var(--space-2))}
+.workload-actions{display:flex;flex-wrap:wrap;align-items:start;gap:var(--space-3) var(--space-4)}
+.workload-actions>.field{flex-shrink:0}
+.workload-actions>.toolbar{padding-block-start:calc(var(--text-label) * var(--leading) + var(--space-2))}
 .workload-score{display:inline-block;max-inline-size:100%;overflow-wrap:anywhere}
 @media not all and (min-width:40em){#workload-results tbody th{min-inline-size:min(100%,7rem)}}
 
