@@ -583,6 +583,7 @@ main:focus{outline:none}
 .skip-link{position:absolute;inset-inline-start:var(--space-4);inset-block-start:-10rem;z-index:var(--z-skip);padding:var(--space-2) var(--space-4);background:var(--color-primary);color:var(--color-on-primary);font-weight:var(--weight-bold);border-radius:var(--radius)}
 .skip-link:focus{inset-block-start:var(--space-2);outline-color:var(--color-text)}
 .page{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:var(--space-5);padding-block:clamp(1.5rem,1rem + 2vw,3rem) var(--space-8)}
+.page>:is([data-capacity-notices],[data-capacity-list]){display:contents}
 .page-header{display:grid;gap:var(--space-4)}
 .page-header__main{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--space-5)}
 .page-header__text{display:grid;gap:var(--space-3);min-inline-size:0}
