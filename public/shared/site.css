@@ -1483,12 +1483,25 @@ dialog[open]{position:fixed}
 :is(.dialog__form,.dialog__body)>*{min-inline-size:0}
 .dialog__actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--space-2);margin-inline:calc(var(--space-5) * -1);padding:var(--space-3) var(--space-5);border-block-start:var(--border) solid var(--color-divider);background:var(--color-bg)}
 .nix-automation-ref{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:var(--space-4)}
-.nix-automation-limits{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+.nix-automation-limits{--schedule-time-width:12rem;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
 .nix-automation-limits>.field{grid-template-columns:minmax(0,1fr)}
 
-@media (min-width:23em){.nix-automation-limits{grid-template-columns:minmax(10rem,1fr) minmax(0,1fr)}}
-@media (min-width:40em){.nix-automation-limits{grid-template-columns:minmax(10rem,1fr) repeat(3,minmax(0,1fr))}}
+.nix-automation-limits>.field:first-child .unit-box{max-inline-size:var(--schedule-time-width)}
+@media (min-width:23em){.nix-automation-limits{grid-template-columns:minmax(var(--schedule-time-width),1fr) minmax(0,1fr)}}
+@media (min-width:40em){.nix-automation-limits{grid-template-columns:minmax(var(--schedule-time-width),1fr) repeat(3,minmax(0,1fr))}}
 @media not all and (min-width:40em){.nix-automation-ref{grid-template-columns:minmax(0,1fr)}.nix-automation-ref>.field:first-child{inline-size:min(100%,8.5rem)}}
+.nix-automation-summary{display:grid;gap:var(--space-4)}
+.nix-automation-summary>.facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3) var(--space-4)}
+.nix-automation-summary>.facts>div{grid-template-columns:minmax(0,1fr);align-content:start;padding:0}
+.nix-automation-summary>.facts>div+div{border-block-start:0}
+.nix-automation-summary>.facts:first-child>div:first-child{grid-column:span 2}
+.nix-automation-summary>.facts+.facts{padding-block-start:var(--space-4);border-block-start:var(--border) solid var(--color-divider)}
+.nix-automation-summary time{white-space:normal;overflow-wrap:normal}
+@media not all and (min-width:26em){
+.nix-automation-summary>.facts+.facts{grid-template-columns:minmax(0,1fr)}
+.nix-automation-summary>.facts+.facts>div{grid-template-columns:minmax(0,1fr) minmax(min(65%,10.5rem),1fr);align-items:baseline}
+}
+@media (min-width:60em){.nix-automation-summary>.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 
 .gateway-traffic{grid-template-columns:repeat(auto-fit,minmax(min(100%,38rem),1fr))}
