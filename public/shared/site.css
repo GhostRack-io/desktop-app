@@ -2076,6 +2076,7 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .login>:is(.code-block,.field){max-inline-size:40rem}
 
 .page--card{--card-width:26rem}
+.page--card:has(>.login-card form[data-key-login]){--card-width:30rem}
 .page--card>*{justify-self:center;inline-size:min(100%,var(--card-width))}
 .login-card,.login-card__head,.login-card__body{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);min-inline-size:0}
 .login-card{margin-block:var(--space-4) var(--space-5);padding:var(--space-6)}
