@@ -57,6 +57,13 @@ export function githubLabel(github: { login?: string; linked_at?: string } | nul
 // `ghost account activate` say it: activation with GitHub opens the website's sign-up page, which says
 // it too, but a deposit's automatic activation shows nothing else.
 export const SIGNUP_AGREEMENT = 'By activating the account, with GitHub or with a deposit, you agree to the Terms of Service and the Acceptable Use Policy at ghostrack.io/terms, and ask that the service starts at once.';
+// The account's trial from `ghost account show`: its credit while there is some to spend, else null, and whether its
+// limits hold. `ghost` names the limits in `trial_note` whenever they hold, also when it leaves out a trial without credit.
+export function trialState(account: { trial?: Record<string, any> | null; trial_note?: string | null } | null | undefined, now = Date.now()) {
+  const trial = account?.trial;
+  const live = !!trial && !trial.ended_at && Number(trial.credit_left_microusd) > 0 && Date.parse(trial.expires_at) > now;
+  return { credit: live ? trial : null, limited: Boolean(trial?.limited || account?.trial_note) };
+}
 export const TRIAL_LIMITS = 'Trials require a shared IP. Any size on GhostRack’s own hosts and up to 2 vCPUs from approved providers qualify. Trials cannot send outgoing mail or offer hosts. Adding funds lifts these limits. The trial credit still ends on its date.';
 
 export function historyLabel(type: string): string {

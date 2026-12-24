@@ -269,6 +269,16 @@ test('a GitHub sign-up opens the sign-in, follows the claim and shows the new ac
   await expect(page.getByText(/signed up with @octocat. The trial credit came with it./)).toBeVisible();
 });
 
+test('a trial without credit shows its limits and no credit', async ({page}) => {
+  for (const account of [{trial_note:'A trial rents with a shared IP.'},{trial:{credit_left_microusd:'0',expires_at:'2099-01-01T00:00:00Z',limited:true}}]) {
+    const state:any=structuredClone(fixture); state.account={data:{account_alias:'gh-trial001',status:'active',key_epoch:1,...account},error:null};
+    await openDesktop(page,state);
+    await page.getByRole('link',{name:'Account',exact:true}).click();
+    await expect(page.getByText(/Trials require a shared IP/)).toBeVisible();
+    await expect(page.getByText(/^Trial credit (left|ends|ended)$/)).toHaveCount(0);
+  }
+});
+
 test('a GitHub link is followed to its end', async ({page}) => {
   await openDesktop(page);
   await page.getByRole('link',{name:'Account',exact:true}).click();

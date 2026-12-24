@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import ts from 'typescript';
 const source = await fs.readFile(new URL('../src/workflows.ts', import.meta.url), 'utf8');
 const js = ts.transpileModule(source, {compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
-const { accountState, historyLabel, paymentNeedsUpdate, payoutNote, websitePasswordState, passwordExpiryDays, githubLabel, githubStep, githubWaitLimit, SIGNUP_AGREEMENT, TRIAL_LIMITS } = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
+const { accountState, historyLabel, paymentNeedsUpdate, payoutNote, websitePasswordState, passwordExpiryDays, githubLabel, githubStep, githubWaitLimit, SIGNUP_AGREEMENT, TRIAL_LIMITS, trialState } = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
 test('automatic payment checks stop at ten confirmations and exclude drafts and terminal failures', () => {
   const payment = {transaction_id:'transaction',state:'included'};
   for (const confirmations of [undefined,null,0,1,9]) assert.equal(paymentNeedsUpdate({...payment,confirmations}),true);
@@ -60,6 +60,19 @@ test('a GitHub claim waits for the sign-in until it is created, refused or past 
   assert.deepEqual(githubStep({status:'refused'}, before, limit), {state:'refused',reason:'The GitHub claim was refused.'});
   assert.match(TRIAL_LIMITS, /shared IP/);
   assert.match(TRIAL_LIMITS, /up to 2 vCPUs from approved providers/);
+});
+test('a trial shows its credit while there is some, and its limits while they hold', () => {
+  const now = Date.parse('2026-12-25T12:00:00Z');
+  const trial = {credit_left_microusd:'5000000',expires_at:'2027-01-01T00:00:00Z',limited:true,ended_at:null};
+  assert.deepEqual(trialState({trial,trial_note:'A trial rents.'}, now), {credit:trial,limited:true});
+  assert.deepEqual(trialState({trial:{...trial,limited:false}}, now), {credit:{...trial,limited:false},limited:false});
+  // Nothing left (a sign-up without credit), ended or past its date: the limits alone.
+  for (const gone of [{credit_left_microusd:'0'}, {ended_at:'2026-12-20T00:00:00Z'}, {expires_at:'2026-12-20T00:00:00Z'}])
+    assert.deepEqual(trialState({trial:{...trial,...gone}}, now), {credit:null,limited:true});
+  // A ghost that leaves such a trial out still names its limits.
+  assert.deepEqual(trialState({trial_note:'A trial rents.'}, now), {credit:null,limited:true});
+  assert.deepEqual(trialState({}, now), {credit:null,limited:false});
+  assert.deepEqual(trialState(null, now), {credit:null,limited:false});
 });
 test('a GitHub claim is followed past its expiry, for a whole lifetime and the exchange margin at least', () => {
   const now = Date.parse('2026-10-16T12:00:00Z'), at = seconds => new Date(now + seconds * 1000).toISOString();
