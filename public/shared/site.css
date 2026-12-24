@@ -1190,6 +1190,16 @@ main .notice:not(:is(.section,.panel,.login-card,.notification,.message,.flow,di
 :where(.data-table) td.act .action .field select{inline-size:auto;min-block-size:var(--control-height-sm);padding-block:.25rem;font-size:.875rem}
 .data-table .badge.badge--since,.data-table .badge--since time{white-space:nowrap}
 
+@media not all and (min-width:72em){
+#host-ipv6-prefixes tbody th{flex-basis:auto}
+#host-ipv6-prefixes .card-key>:first-child{margin-inline-start:0;margin-block-end:var(--space-2)}
+}
+@media not all and (min-width:48em){
+#host-ipv6-prefixes td.act{flex-basis:100%;padding-block:0}
+#host-ipv6-prefixes td.act .toolbar{justify-content:flex-start}
+#host-ipv6-prefixes td.act .toolbar>div{padding-block:var(--space-2)}
+}
+
 :where(.data-table) td.act .field{text-align:start}
 .data-table .badge{vertical-align:0}
 
