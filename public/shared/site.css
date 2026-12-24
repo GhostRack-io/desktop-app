@@ -1187,6 +1187,9 @@ main .notice:not(:is(.section,.panel,.login-card,.notification,.message,.flow,di
 :where(.data-table) td.act .btn{min-block-size:var(--control-height-sm);padding-block:.25rem;font-size:.875rem}
 :where(.data-table) td.act .toolbar{justify-content:flex-end}
 
+:where(.data-table) td.act .action .field select{inline-size:auto;min-block-size:var(--control-height-sm);padding-block:.25rem;font-size:.875rem}
+.data-table .badge.badge--since,.data-table .badge--since time{white-space:nowrap}
+
 :where(.data-table) td.act .field{text-align:start}
 .data-table .badge{vertical-align:0}
 
