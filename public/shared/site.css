@@ -590,7 +590,7 @@ main:focus{outline:none}
 .page-header__title{font-size:var(--text-2xl);font-weight:var(--weight-bold);line-height:var(--leading-display);letter-spacing:var(--tracking-display);overflow-wrap:anywhere}
 .page-header__title svg{color:var(--color-accent)}
 .page-header__lead{max-inline-size:var(--measure);color:var(--color-text-muted);font-size:var(--text-lg);line-height:1.45}
-.page-header__text>.facts--inline{margin-block-start:var(--space-3)}
+.page-header__text>.facts--inline,.page-header__text>.vpn-made>.facts--inline{margin-block-start:var(--space-3)}
 
 :is(.data-table a,.cell-note>a,.facts dd>a,.tile__note>a,.overview-incident>a,.breadcrumb a,.block__meta a,.note--link>a,.balance-strip__note a,.toc a,.offering-hosts a,.site-footer__links a):not(.btn){text-decoration-line:none}
 :is(.data-table a,.cell-note>a,.facts dd>a,.tile__note>a,.overview-incident>a,.breadcrumb a,.block__meta a,.note--link>a,.balance-strip__note a,.toc a,.offering-hosts a,.site-footer__links a):not(.btn):is(:hover,:focus-visible){text-decoration-line:underline;text-decoration-color:currentColor}
@@ -2166,6 +2166,8 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 [data-vpn-qr] .qr{inline-size:18rem}
 .totp-enroll .qr{inline-size:16rem}
 [data-vpn-config]:not([hidden]){display:grid;gap:var(--space-3)}
+
+.vpn-new,.vpn-made{display:contents}
 [data-vpn-config] .code-block{align-items:flex-start}
 .vpn-config__text{display:grid;gap:var(--space-3);align-content:start;min-inline-size:0}
 @media not all and (min-width:40em){:is(.flow,.reveal){padding-inline:var(--space-4)}}
