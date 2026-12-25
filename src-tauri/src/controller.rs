@@ -2467,8 +2467,25 @@ impl Controller {
                 ]) {
                     value.as_str()?.parse::<u64>().ok()?;
                 }
+                // The larger root disk the request names, with what it adds:
+                // offered only while a host has room for it.
+                let disk = &view["operation"]["root_disk_bytes"];
+                let disk = if disk.is_null() || *disk == v["root_disk_bytes"] {
+                    Value::Null
+                } else {
+                    let option = v["root_disk_options"]
+                        .as_array()?
+                        .iter()
+                        .find(|option| option["root_disk_bytes"] == *disk)?;
+                    let extra = &option["extra_microusd_per_month"];
+                    let reservation = &option["extra_reservation_microusd"];
+                    for value in [extra, reservation] {
+                        value.as_str()?.parse::<u64>().ok()?;
+                    }
+                    json!({"bytes":disk,"extra":extra,"reservation":reservation})
+                };
                 Some(
-                    json!({"creation":v["instance_creation_charge_microusd"],"reservation":v["balance_reservation_microusd"],"base":v["base_price_microusd_per_month"],"cpu":v["full_utilization_price_microusd_per_month"],"network":network}),
+                    json!({"disk":disk,"creation":v["instance_creation_charge_microusd"],"reservation":v["balance_reservation_microusd"],"base":v["base_price_microusd_per_month"],"cpu":v["full_utilization_price_microusd_per_month"],"network":network}),
                 )
             };
             let reviewed = quote(&op.review["destination"]);
