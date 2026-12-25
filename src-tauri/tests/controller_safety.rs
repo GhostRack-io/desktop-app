@@ -358,6 +358,47 @@ async fn wrong_recovery_seed_is_not_registered_and_changed_quote_is_not_authoriz
     );
 }
 
+/// The larger root disk a request names is compared with what it adds: a
+/// changed extra, or a disk no host has room for, is not authorized.
+#[tokio::test]
+async fn a_changed_or_missing_root_disk_option_is_not_authorized() {
+    const DISK: u64 = 160 << 30;
+    let with_disk = |extra: &str| {
+        let mut offering = offering();
+        offering["root_disk_bytes"] = json!(80_u64 << 30);
+        offering["root_disk_options"] = json!([{"root_disk_bytes":DISK,"extra_microusd_per_month":extra,"extra_reservation_microusd":extra}]);
+        offering
+    };
+    let f = Fixture::new();
+    let id = f.restore(true);
+    let mut op = f.controller.store.get(&id).unwrap();
+    op.review["request"]["operation"]["root_disk_bytes"] = json!(DISK);
+    op.review["destination"] = with_disk("1050000");
+    let operation = op.review["request"]["operation"].clone();
+    f.controller.store.put(op).unwrap();
+    let recovery = f.root.path().join("older.seed");
+    fs::write(&recovery, "disposable").unwrap();
+    let mut gone = with_disk("1050000");
+    gone["root_disk_options"] = json!([]);
+    for (current, code) in [
+        (with_disk("1050001"), "price_changed"),
+        (gone, "price_unavailable"),
+    ] {
+        f.scenario(json!({"operation":operation,"offering":current}));
+        let refused = f
+            .call(json!({"action":"approve_restore","id":id,"recovery_seed_file":recovery}))
+            .await
+            .unwrap_err();
+        assert_eq!(refused.code, code);
+    }
+    f.scenario(json!({"operation":operation,"offering":with_disk("1050000")}));
+    assert!(
+        f.call(json!({"action":"approve_restore","id":id,"recovery_seed_file":recovery}))
+            .await
+            .is_ok()
+    );
+}
+
 const FORCED: &str = "Keeps a backup first: up to $1.50, locked until 2026-11-20.";
 
 /// A restore over an older instance keeps a backup of it first (item 267):

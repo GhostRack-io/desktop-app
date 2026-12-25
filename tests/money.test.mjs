@@ -44,3 +44,13 @@ test('a new instance\'s charges price traffic per TB',()=>{
   assert.deepEqual(dedicated[1],['Setup fee','$3.00']);
   assert.deepEqual(dedicated.at(-1),['Traffic / TB','$7.50']);
 });
+test('a larger root disk is named with its extra and counted in the charges',()=>{
+  const GiB=2**30;
+  const offering={root_disk_bytes:80*GiB,instance_creation_charge_microusd:'10000',balance_reservation_microusd:'2000000',base_price_microusd_per_month:'5000000',full_utilization_price_microusd_per_month:'9000000',
+    root_disk_options:[{root_disk_bytes:160*GiB,extra_microusd_per_month:'1050000',extra_reservation_microusd:'50000'}],network_prices:[{gateway_tier:null,gateway_base_charge_microusd_per_month:'0',combined_microusd_per_tib:'5000000'}]};
+  const larger=offeringPriceFacts(offering,{root_disk_bytes:160*GiB});
+  assert.deepEqual(larger.slice(0,5),[['Disk','160 GiB · +$1.05/month'],['Creation charge','$0.01'],['Balance reserved','$2.05'],['Base / 30-day month','$6.05'],['At full CPU use / month','$10.05']]);
+  assert.deepEqual(offeringPriceFacts(offering,{root_disk_bytes:80*GiB}),offeringPriceFacts(offering,{}));
+  // No host has room for it any more.
+  assert.deepEqual(offeringPriceFacts(offering,{root_disk_bytes:320*GiB}).slice(0,4),[['Disk','320 GiB · —'],['Creation charge','$0.01'],['Balance reserved','—'],['Base / 30-day month','—']]);
+});
