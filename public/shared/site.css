@@ -1930,8 +1930,9 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .cols--start{align-items:start}
 .amp-form{grid-template-columns:minmax(0,1fr);max-inline-size:none}
 [data-action="amp.connect"]>.amp-form{flex:1 1 100%;max-inline-size:60rem}
-.amp-fields{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-4) var(--space-5)}
-.amp-fields--pair>.field{flex:1 1 16rem}
+
+.field-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-4) var(--space-5)}
+.field-row--pair>.field{flex:1 1 16rem}
 .field--size{grid-template-columns:minmax(0,1fr)}
 .offering-side,.offering-cli,.offering-login{display:grid;gap:var(--space-3);align-content:start}
 .offering-side{gap:var(--space-5)}
