@@ -6,7 +6,7 @@ import { open, save } from '@tauri-apps/plugin-dialog';
 import { writeText } from '@tauri-apps/plugin-clipboard-manager';
 import QRCode from 'qrcode';
 import { usd, usdExact, usdRate, mmx, topUpUsd, memoBytes, offeringPriceFacts, escape as e } from './money';
-import { accountState, historyLabel, paymentNeedsUpdate, payoutNeedsUpdate, payoutLabel, payoutNote, websitePasswordState, passwordExpiryDays, githubLabel, githubStep, githubWaitLimit, SIGNUP_AGREEMENT, TRIAL_LIMITS, trialState } from './workflows';
+import { accountState, historyLabel, paymentNeedsUpdate, payoutNeedsUpdate, payoutLabel, payoutNote, websitePasswordState, passwordExpiryDays, githubLabel, githubStep, githubWaitLimit, SIGNUP_AGREEMENT, TRIAL_LIMITS, TRIAL_LIMITS_WITHOUT_CREDIT, trialState } from './workflows';
 
 type Json = any;
 type Page = 'home' | 'wallet' | 'account' | 'payouts' | 'settings';
@@ -154,7 +154,7 @@ async function startGithub(action: 'github_signup' | 'github_link') {
 // The account's trial: credit left and when it ends, while there is some, and what it may rent while limited.
 function trialFacts(account: Json) {
   const { credit, limited } = trialState(account);
-  return (credit ? `<dl class="facts-list">${fact('Trial credit left',usd(credit.credit_left_microusd))}${fact('Trial credit ends',new Date(credit.expires_at).toLocaleString())}</dl>` : '') + (limited ? `<p class="quiet">${e(TRIAL_LIMITS)}</p>` : '');
+  return (credit ? `<dl class="facts-list">${fact('Trial credit left',usd(credit.credit_left_microusd))}${fact('Trial credit ends',new Date(credit.expires_at).toLocaleString())}</dl>` : '') + (limited ? `<p class="quiet">${e(credit ? TRIAL_LIMITS : TRIAL_LIMITS_WITHOUT_CREDIT)}</p>` : '');
 }
 async function followGithub(claimId: string) {
   const started = performance.now(), limit = githubWaitLimit(githubClaim?.expires_at ?? '');

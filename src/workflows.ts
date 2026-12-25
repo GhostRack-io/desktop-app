@@ -64,7 +64,9 @@ export function trialState(account: { trial?: Record<string, any> | null; trial_
   const live = !!trial && !trial.ended_at && Number(trial.credit_left_microusd) > 0 && Date.parse(trial.expires_at) > now;
   return { credit: live ? trial : null, limited: Boolean(trial?.limited || account?.trial_note) };
 }
-export const TRIAL_LIMITS = 'Trials require a shared IP. Any size on GhostRack’s own hosts and up to 2 vCPUs from approved providers qualify. Trials cannot send outgoing mail or offer hosts. Adding funds lifts these limits. The trial credit still ends on its date.';
+// A trial without credit left has no date to end on (the owner, 2026-12-25).
+export const TRIAL_LIMITS_WITHOUT_CREDIT = 'Trials require a shared IP. Any size on GhostRack’s own hosts and up to 2 vCPUs from approved providers qualify. Trials cannot send outgoing mail or offer hosts. Adding funds lifts these limits.';
+export const TRIAL_LIMITS = `${TRIAL_LIMITS_WITHOUT_CREDIT} The trial credit still ends on its date.`;
 
 export function historyLabel(type: string): string {
   return ({ RECEIVE: 'Received', SPEND: 'Sent', SEND: 'Sent', TXFEE: 'Network fee', REWARD: 'Block reward', VDF_REWARD: 'VDF reward', PROJECT_REWARD: 'Project reward' } as Record<string, string>)[type] || type?.replaceAll('_', ' ') || 'Activity';
