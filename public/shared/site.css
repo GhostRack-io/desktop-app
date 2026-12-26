@@ -2338,6 +2338,7 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .ticket__waiting{color:var(--color-text-muted)}
 .ticket-form,.ticket-reply{display:grid;gap:var(--space-4)}
 .ticket-form{inline-size:100%;max-inline-size:40rem}
+.ticket-reply .ticket-form{max-inline-size:var(--measure)}
 .ticket-form__pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:var(--space-4)}
 .ticket-reply__close{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
 .ticket-support .action{display:flex;align-items:flex-end}
