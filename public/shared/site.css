@@ -933,7 +933,7 @@ input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-ou
 .field__error .icon{margin-block-start:.2em}
 .check{display:flex;align-items:flex-start;gap:var(--space-2);overflow-wrap:anywhere}
 
-.check input{inline-size:1.125rem;block-size:1.125rem;min-block-size:0;margin:.1875rem 0 0;padding:0;border:0;background:none;accent-color:var(--color-accent)}
+.check input{flex-shrink:0;inline-size:1.125rem;block-size:1.125rem;min-block-size:0;margin:.1875rem 0 0;padding:0;border:0;background:none;accent-color:var(--color-accent)}
 .field>.check input{margin-block-start:max(0rem,calc((var(--text-label) * var(--leading) - 1.125rem) / 2))}
 .check__text{display:grid;gap:var(--space-1)}
 .choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12rem),1fr));gap:var(--space-2)}
@@ -2231,7 +2231,6 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .http-proxy-terms dt{font-weight:var(--weight-medium)}
 .http-proxy-terms dd{margin:0}
 .http-proxy-previews{display:grid;gap:var(--space-2);padding:var(--space-3) var(--space-4);background:var(--color-glass-well);box-shadow:inset 0 0 0 var(--border) var(--color-divider);border-radius:var(--radius);min-inline-size:0}
-.http-proxy-editor .check input{flex-shrink:0}
 .http-proxy-editor>form{display:grid;gap:var(--space-3)}
 .http-proxy-actions{display:flex;flex-wrap:wrap;align-items:start;justify-content:end;gap:var(--space-2)}
 .http-proxy-actions form{display:contents}

@@ -237,7 +237,7 @@ pub fn set_password_args(expires_in_days: Option<u32>) -> Result<Vec<String>> {
 }
 const SSH_LABEL_MAX_BYTES: usize = 100;
 const PUBLIC_KEY_FILE_MAX_BYTES: u64 = 16 * 1024;
-const SSH_KEY_TYPES: [&str; 7] = [
+const SSH_KEY_TYPES: [&str; 8] = [
     "ssh-ed25519",
     "ssh-rsa",
     "ecdsa-sha2-nistp256",
@@ -245,6 +245,8 @@ const SSH_KEY_TYPES: [&str; 7] = [
     "ecdsa-sha2-nistp521",
     "sk-ssh-ed25519@openssh.com",
     "sk-ecdsa-sha2-nistp256@openssh.com",
+    // Only some images take it.
+    "ssh-mldsa44-ed25519",
 ];
 /// The text of one public key line: trimmed, on one line, no private key
 /// and one of the key types the website takes. Anything else is refused
