@@ -856,7 +856,7 @@ main:focus{outline:none}
 .field :is(input:not([type=checkbox],[type=radio]),select,textarea){box-shadow:var(--glass-inset)}
 .field select option{background:var(--color-solid);color:var(--color-text)}
 
-.field :is(select){--chevron:.375rem;--chevron-ink:var(--color-text-muted);--chevron-line:var(--color-transparent) calc(50% - .07rem),var(--chevron-ink) calc(50% - .05rem) calc(50% + .05rem),var(--color-transparent) calc(50% + .07rem);-webkit-appearance:none;appearance:none;overflow:hidden;padding-inline-end:calc(var(--field-pad) + var(--chevron) * 2 + .75rem);background:linear-gradient(45deg,var(--chevron-line)) calc(100% - var(--field-pad) - var(--chevron)) 50% / var(--chevron) var(--chevron) no-repeat,linear-gradient(135deg,var(--chevron-line)) calc(100% - var(--field-pad)) 50% / var(--chevron) var(--chevron) no-repeat var(--color-glass-field);white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
+.field select{--chevron:.375rem;--chevron-ink:var(--color-text-muted);--chevron-line:var(--color-transparent) calc(50% - .07rem),var(--chevron-ink) calc(50% - .05rem) calc(50% + .05rem),var(--color-transparent) calc(50% + .07rem);-webkit-appearance:none;appearance:none;overflow:hidden;padding-inline-end:calc(var(--field-pad) + var(--chevron) * 2 + .75rem);background:linear-gradient(45deg,var(--chevron-line)) calc(100% - var(--field-pad) - var(--chevron)) 50% / var(--chevron) var(--chevron) no-repeat,linear-gradient(135deg,var(--chevron-line)) calc(100% - var(--field-pad)) 50% / var(--chevron) var(--chevron) no-repeat var(--color-glass-field);white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
 
 .choice-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2);min-inline-size:0}
 .choice-list__items>li{display:flex;align-items:center;gap:var(--space-2);min-block-size:2.25rem}
@@ -1671,7 +1671,7 @@ html{--sticky-top:calc(var(--bar-height) + var(--border))}
 .btn[aria-busy=true]::before{forced-color-adjust:none;background-image:linear-gradient(90deg,var(--sys-canvas-text) 0 .3em,var(--color-transparent) 0)}
 .notice__icon{color:var(--sys-canvas-text)}
 
-.field :is(select){--chevron-ink:var(--sys-canvas-text);forced-color-adjust:none;border-color:var(--sys-canvas-text);background-color:var(--sys-canvas);color:var(--sys-canvas-text)}
+.field select{--chevron-ink:var(--sys-canvas-text);forced-color-adjust:none;border-color:var(--sys-canvas-text);background-color:var(--sys-canvas);color:var(--sys-canvas-text)}
 .field select:disabled{border-color:var(--sys-gray);color:var(--sys-gray)}
 .field select:focus{border-color:var(--sys-highlight);outline-color:var(--sys-highlight)}
 :is(input:not([type=checkbox],[type=radio],[type=range],[type=submit],[type=button],[type=reset]),textarea):focus{border-color:var(--sys-highlight);outline-color:var(--sys-highlight)}
