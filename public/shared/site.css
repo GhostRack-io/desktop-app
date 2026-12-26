@@ -641,6 +641,8 @@ main:focus{outline:none}
 .lan-meshes>li{display:grid;align-content:start;gap:var(--space-4)}
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
 .toolbar>.btn--quiet:first-child{margin-inline-start:calc(var(--pad) * -1)}
+
+@media not all and (min-width:40em){.toolbar--power[data-mark]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar--power[data-mark] :is(.action,.btn){display:flex;inline-size:100%}}
 .form{display:grid;gap:var(--space-5);max-inline-size:40rem}
 
 .form div:is([data-part],[data-for]):not(.field){display:contents}
