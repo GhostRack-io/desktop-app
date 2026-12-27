@@ -126,6 +126,8 @@
 --color-glass-card:#ffffffc2;
 --color-glass-card-end:#ffffff70;
 --color-glass-card-on:#fff6f0f0;
+--color-glass-edge-current:#2563d9c0;
+--color-glass-edge-upgrade:#f5a524c0;
 --color-glass-button-glow:#cc420070;
 --color-glass-button-ray:#ffffff61;
 --color-glass-control-edge:#3e386e5c;
@@ -334,6 +336,8 @@
 --color-glass-card:#ffffff24;
 --color-glass-card-end:#ffffff0b;
 --color-glass-card-on:#ff8c504d;
+--color-glass-edge-current:#73a2ffc0;
+--color-glass-edge-upgrade:#ffb43ac0;
 --color-glass-button-glow:#ff6e2877;
 --color-glass-button-ray:#ffffff61;
 --color-glass-control-edge:#ffffff5c;
@@ -488,6 +492,8 @@
 --color-glass-card:#ffffff24;
 --color-glass-card-end:#ffffff0b;
 --color-glass-card-on:#ff8c504d;
+--color-glass-edge-current:#73a2ffc0;
+--color-glass-edge-upgrade:#ffb43ac0;
 --color-glass-button-glow:#ff6e2877;
 --color-glass-button-ray:#ffffff61;
 --color-glass-control-edge:#ffffff5c;
@@ -949,9 +955,13 @@ input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-ou
 .choice__label{display:grid;align-content:start;gap:.25rem;padding:var(--space-4) var(--space-4) var(--space-4) 2.875rem;border:var(--border) solid var(--color-glass-bar-edge);background:var(--glass-card);box-shadow:var(--glass-card-lift);cursor:pointer;border-radius:var(--radius)}
 .choice__input:not(:disabled,:checked)+.choice__label:hover{border-color:var(--color-border-strong)}
 
-.choice__input:checked+.choice__label{padding:calc(var(--space-4) - var(--border)) calc(var(--space-4) - var(--border)) calc(var(--space-4) - var(--border)) calc(2.875rem - var(--border));border:var(--border-thick) solid var(--color-accent);background:var(--color-glass-card-on);box-shadow:var(--glass-card-lift)}
+:is(.choice__input:checked,:is(.choice--current,.choice--upgrade)>.choice__input)+.choice__label{padding:calc(var(--space-4) - var(--border)) calc(var(--space-4) - var(--border)) calc(var(--space-4) - var(--border)) calc(2.875rem - var(--border))}
+.choice__input:checked+.choice__label{border:var(--border-thick) solid var(--color-accent);background:var(--color-glass-card-on);box-shadow:var(--glass-card-lift)}
 .choice__input:focus-visible+.choice__label{outline:var(--focus-ring) solid var(--color-focus);outline-offset:var(--focus-offset)}
 .choice__input:disabled+.choice__label{border-color:var(--color-border);border-style:dashed;background:var(--color-transparent);box-shadow:none;color:var(--color-text-muted);cursor:not-allowed}
+
+.choice--current>.choice__input:not(:checked)+.choice__label{border:var(--border-thick) solid var(--color-glass-edge-current);background:var(--glass-card);color:var(--color-text)}
+.choice--upgrade>.choice__input:not(:checked)+.choice__label{border-width:var(--border-thick);border-color:var(--color-glass-edge-upgrade)}
 .choice__title{font-weight:var(--weight-bold)}
 
 .field :is(.choice__version,select[name^="gateway_bandwidth"]){inline-size:auto;min-inline-size:14rem;max-inline-size:100%;justify-self:start}
