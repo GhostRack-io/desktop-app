@@ -860,6 +860,8 @@ fn restore_creation_quote(offering: &Value, operation: &Value, kind: &Value) -> 
             reserve
                 .checked_sub(amount(&offering["address_microusd_per_month"])?)?
                 .checked_add(amount(&network["gateway_base_charge_microusd_per_month"])?)?
+        } else if offering["host_mode"] == "home_gateway" && operation["gateway_tier"].is_string() {
+            reserve.checked_add(amount(&network["gateway_base_charge_microusd_per_month"])?)?
         } else {
             reserve
         };
@@ -2771,7 +2773,48 @@ impl Controller {
 }
 #[cfg(test)]
 mod tests {
-    use super::utc_seconds;
+    use serde_json::json;
+
+    use super::{restore_creation_quote, utc_seconds};
+
+    #[test]
+    fn a_discounted_restore_keeps_the_admission_network_hold() {
+        let gib = 1_u64 << 30;
+        for (mode, tier, address, gateway, reserve) in [
+            (
+                "home_gateway",
+                json!("shared_bandwidth"),
+                0,
+                2_000_000,
+                "5675000",
+            ),
+            ("cloud_routed", json!(null), 1_000_000, 0, "4675000"),
+            ("cloud_routed", json!("shared_ip"), 1_000_000, 0, "3675000"),
+        ] {
+            let offering = json!({
+                "host_mode": mode,
+                "root_disk_bytes": 80 * gib,
+                "root_disk_floors": {"vm": 40 * gib},
+                "root_disk_rate": {"microusd_numerator": "1050000", "bytes_denominator": 80 * gib},
+                "address_microusd_per_month": address.to_string(),
+                "base_price_microusd_per_month": "4200000",
+                "full_utilization_price_microusd_per_month": "9800000",
+                "balance_reservation_microusd": (4_200_000 + address).to_string(),
+                "minimum_instance_reservation_microusd": "1000000",
+                "instance_reservation_days": 30,
+                "instance_creation_charge_microusd": "800000",
+                "network_prices": [{
+                    "gateway_tier": tier,
+                    "gateway_base_charge_microusd_per_month": gateway.to_string(),
+                    "combined_microusd_per_tib": "1500000"
+                }]
+            });
+            let operation = json!({"gateway_tier": tier, "root_disk_bytes": 40 * gib});
+            let quote = restore_creation_quote(&offering, &operation, &json!("vm")).expect("quote");
+            assert_eq!(quote["base"], "3675000");
+            assert_eq!(quote["reservation"], reserve, "{mode} {tier}");
+        }
+    }
 
     /// Ghost's UTC times, with or without a fraction of a second, and
     /// nothing else.
