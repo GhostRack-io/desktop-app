@@ -886,7 +886,7 @@ main:focus{outline:none}
 .field select:is(.flag-options,.priced-options) option{min-block-size:var(--control-height);padding:.375rem var(--field-pad);border-radius:var(--radius-sm);align-items:center;white-space:normal;overflow-wrap:anywhere}
 .field select:is(.flag-options,.priced-options) option:is(:hover,:focus-visible){background:var(--color-hover)}
 .field select.flag-options option::checkmark{order:1;margin-inline-start:auto;padding-inline-start:var(--space-2)}
-.field select.priced-options>button{inline-size:100%}
+.field select.priced-options selectedcontent{flex:1;min-inline-size:0}
 .field select.priced-options option::checkmark{display:none}
 .field select.priced-options option:checked{font-weight:var(--weight-medium);box-shadow:inset 0 0 0 var(--border) var(--color-border-strong)}
 .priced-options .option-parts{display:flex;flex:1;min-inline-size:0;justify-content:space-between;align-items:center;gap:var(--field-pad)}
