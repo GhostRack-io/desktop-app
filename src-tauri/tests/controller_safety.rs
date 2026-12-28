@@ -399,6 +399,59 @@ async fn a_changed_or_missing_root_disk_option_is_not_authorized() {
     );
 }
 
+#[tokio::test]
+async fn a_custom_discount_is_rechecked_with_the_paid_bandwidth_and_hold() {
+    const GIB: u64 = 1 << 30;
+    let f = Fixture::new();
+    let id = f.restore(true);
+    let mut op = f.controller.store.get(&id).unwrap();
+    let operation = &mut op.review["request"]["operation"];
+    operation["root_disk_bytes"] = json!(43 * GIB);
+    operation["cloud_bandwidth"] =
+        json!({"factor":2,"limit_mbit":200,"extra_microusd_per_month":"2250000"});
+    let operation = operation.clone();
+    op.review["backup"]["kind"] = json!("vm");
+    let mut offered = offering();
+    offered["root_disk_bytes"] = json!(80 * GIB);
+    offered["root_disk_floors"] = json!({"vm": 40 * GIB});
+    offered["root_disk_rate"] =
+        json!({"bytes_denominator":80 * GIB,"microusd_numerator":"1050000"});
+    offered["minimum_instance_reservation_microusd"] = json!("2400000");
+    offered["balance_reservation_microusd"] = json!("2400000");
+    offered["instance_reservation_days"] = json!(7);
+    offered["network_prices"][0]["cloud_bandwidth_options"] = json!([
+        {"factor":2,"limit_mbit":200,"extra_microusd_per_month":"2250000"}
+    ]);
+    op.review["destination"] = offered.clone();
+    f.controller.store.put(op).unwrap();
+    let recovery = f.root.path().join("older.seed");
+    fs::write(&recovery, "disposable").unwrap();
+    let mut changed_days = offered.clone();
+    changed_days["instance_reservation_days"] = json!(6);
+    let mut missing_floor = offered.clone();
+    missing_floor["root_disk_floors"] = Value::Null;
+    let mut changed_speed = offered.clone();
+    changed_speed["network_prices"][0]["cloud_bandwidth_options"][0]["limit_mbit"] = json!(100);
+    for (current, code) in [
+        (changed_days, "price_changed"),
+        (missing_floor, "price_unavailable"),
+        (changed_speed, "price_unavailable"),
+    ] {
+        f.scenario(json!({"operation":operation,"offering":current}));
+        let refused = f
+            .call(json!({"action":"approve_restore","id":id,"recovery_seed_file":recovery}))
+            .await
+            .unwrap_err();
+        assert_eq!(refused.code, code);
+    }
+    f.scenario(json!({"operation":operation,"offering":offered}));
+    assert!(
+        f.call(json!({"action":"approve_restore","id":id,"recovery_seed_file":recovery}))
+            .await
+            .is_ok()
+    );
+}
+
 const FORCED: &str = "Keeps a backup first: up to $1.50, locked until 2026-11-20.";
 
 /// A restore over an older instance keeps a backup of it first (item 267):

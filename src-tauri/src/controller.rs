@@ -799,6 +799,139 @@ fn public_money(v: &mut Value) {
         _ => (),
     }
 }
+fn amount(value: &Value) -> Option<u64> {
+    value.as_str()?.parse().ok()
+}
+
+/// The charges shown when reviewing a restore and verified again before admission.
+fn restore_creation_quote(offering: &Value, operation: &Value, kind: &Value) -> Option<Value> {
+    let network = offering["network_prices"]
+        .as_array()?
+        .iter()
+        .find(|row| row["gateway_tier"] == operation["gateway_tier"])?;
+    let paid = &operation["cloud_bandwidth"];
+    let bandwidth = if paid.is_null() || paid["factor"].as_u64()? <= 1 {
+        None
+    } else {
+        Some(
+            network["cloud_bandwidth_options"]
+                .as_array()?
+                .iter()
+                .find(|offer| {
+                    offer["factor"] == paid["factor"]
+                        && offer["limit_mbit"] == paid["limit_mbit"]
+                        && offer["extra_microusd_per_month"] == paid["extra_microusd_per_month"]
+                })?,
+        )
+    };
+    let bandwidth_price =
+        bandwidth.map_or(Some(0), |offer| amount(&offer["extra_microusd_per_month"]))?;
+    let disk = &operation["root_disk_bytes"];
+    let (disk_adjustment, legacy_hold) = if disk.is_null() || *disk == offering["root_disk_bytes"] {
+        (0, 0)
+    } else {
+        restore_disk_adjustment(offering, disk, kind)?
+    };
+    let apply = |price| u64::try_from(i128::from(price) + disk_adjustment).ok();
+    let base = amount(&offering["base_price_microusd_per_month"])?;
+    let adjusted_base = apply(base)?;
+    let adjusted_full = apply(amount(
+        &offering["full_utilization_price_microusd_per_month"],
+    )?)?;
+    let listed_hold = amount(&offering["balance_reservation_microusd"])?;
+    let reservation_terms = amount(&offering["minimum_instance_reservation_microusd"])
+        .zip(offering["instance_reservation_days"].as_u64());
+    let reserve = if let Some((minimum, days)) = reservation_terms {
+        let held = |price| {
+            u64::try_from((u128::from(price) * u128::from(days)).div_ceil(30))
+                .ok()
+                .map(|hold| hold.max(minimum))
+        };
+        listed_hold
+            .checked_sub(held(base)?)?
+            .checked_add(held(adjusted_base.checked_add(bandwidth_price)?)?)?
+    } else if disk_adjustment >= 0 && bandwidth.is_none() {
+        listed_hold.checked_add(legacy_hold)?
+    } else {
+        return None;
+    };
+    let reserve =
+        if offering["host_mode"] == "cloud_routed" && operation["gateway_tier"] == "shared_ip" {
+            reserve
+                .checked_sub(amount(&offering["address_microusd_per_month"])?)?
+                .checked_add(amount(&network["gateway_base_charge_microusd_per_month"])?)?
+        } else {
+            reserve
+        };
+    Some(json!({
+        "disk": disk,
+        "disk_adjustment": disk_adjustment.to_string(),
+        "creation": amount(&offering["instance_creation_charge_microusd"])?.to_string(),
+        "reservation": reserve.to_string(),
+        "base": adjusted_base.checked_add(bandwidth_price)?.to_string(),
+        "cpu": adjusted_full.checked_add(bandwidth_price)?.to_string(),
+        "gateway": amount(&network["gateway_base_charge_microusd_per_month"])?.to_string(),
+        "traffic": amount(&network["combined_microusd_per_tib"])?.to_string(),
+        "network": network,
+        "bandwidth": bandwidth,
+        "reservation_terms": reservation_terms,
+    }))
+}
+
+fn restore_disk_adjustment(offering: &Value, disk: &Value, kind: &Value) -> Option<(i128, u64)> {
+    const GIB: u64 = 1 << 30;
+    let bytes = disk.as_u64()?;
+    let standard = offering["root_disk_bytes"].as_u64()?;
+    if let Some(rate) = offering["root_disk_rate"].as_object() {
+        if !bytes.is_multiple_of(GIB)
+            || bytes < standard.div_ceil(2)
+            || bytes > standard.saturating_mul(4)
+        {
+            return None;
+        }
+        if bytes < standard {
+            let floor = offering["root_disk_floors"][kind.as_str()?].as_u64()?;
+            if bytes < floor {
+                return None;
+            }
+        } else {
+            let available = offering["host_storage_devices"]
+                .as_array()?
+                .iter()
+                .filter_map(|pool| pool["root_disk_max_bytes"].as_u64())
+                .max()?;
+            if bytes > available {
+                return None;
+            }
+        }
+        let numerator = amount(rate.get("microusd_numerator")?)?;
+        let denominator = rate.get("bytes_denominator")?.as_u64()?;
+        let magnitude = u64::try_from(
+            (u128::from(standard.abs_diff(bytes)) * u128::from(numerator))
+                .checked_div(u128::from(denominator))?,
+        )
+        .ok()?;
+        amount(&offering["minimum_instance_reservation_microusd"])?;
+        offering["instance_reservation_days"].as_u64()?;
+        return Some((
+            if bytes < standard {
+                -i128::from(magnitude)
+            } else {
+                i128::from(magnitude)
+            },
+            0,
+        ));
+    }
+    let option = offering["root_disk_options"]
+        .as_array()?
+        .iter()
+        .find(|option| option["root_disk_bytes"] == *disk)?;
+    Some((
+        i128::from(amount(&option["extra_microusd_per_month"])?),
+        amount(&option["extra_reservation_microusd"])?,
+    ))
+}
+
 impl Controller {
     pub fn new(root: PathBuf, runner: Runner) -> Result<Self> {
         Ok(Self {
@@ -1778,8 +1911,21 @@ impl Controller {
                     missing(),
                 )
             };
+        let mut operations = self.store.operations()?;
+        for operation in operations.iter_mut().filter(|operation| {
+            operation.kind == "restore" && operation.review.get("creation_quote").is_none()
+        }) {
+            let request = &operation.review["request"]["operation"];
+            if request["kind"] == "create_from_backup" {
+                operation.review["creation_quote"] = json!(restore_creation_quote(
+                    &operation.review["destination"],
+                    request,
+                    &operation.review["backup"]["kind"],
+                ));
+            }
+        }
         Ok(
-            json!({"settings":s,"wallets":wallets,"wallet":wallet,"keys":keys,"ghost_seed_file":seed,"account":account,"account_balance":balance,"deposits":deposits,"activation_terms":terms,"provider_balance":provider,"payouts":payouts,"conversions":conversions,"ssh_keys":ssh_keys,"operations":self.store.operations()?,"refreshed_at":now()}),
+            json!({"settings":s,"wallets":wallets,"wallet":wallet,"keys":keys,"ghost_seed_file":seed,"account":account,"account_balance":balance,"deposits":deposits,"activation_terms":terms,"provider_balance":provider,"payouts":payouts,"conversions":conversions,"ssh_keys":ssh_keys,"operations":operations,"refreshed_at":now()}),
         )
     }
     async fn prepare_send(
@@ -2187,7 +2333,12 @@ impl Controller {
         };
         let mut op = self.op(s, "restore")?;
         op.intent_id = Some(intent);
-        op.review = json!({"request":authoritative,"backup":backup,"destination":destination,"account":account,"matching_recovery_files":recovery,"restore_charge_microusd":charge,"charge_already_committed":authoritative["started_job_id"].is_string(),"forced_backup":forced});
+        let creation_quote = if kind == "create_from_backup" {
+            restore_creation_quote(&destination, &authoritative["operation"], &backup["kind"])
+        } else {
+            None
+        };
+        op.review = json!({"request":authoritative,"backup":backup,"destination":destination,"creation_quote":creation_quote,"account":account,"matching_recovery_files":recovery,"restore_charge_microusd":charge,"charge_already_committed":authoritative["started_job_id"].is_string(),"forced_backup":forced});
         if authoritative["completed_job_id"].is_string() {
             op.state = "authorized".into();
             op.job_id = authoritative["completed_job_id"]
@@ -2452,46 +2603,10 @@ impl Controller {
                     false,
                 )
                 .await?;
-            let quote = |v: &Value| -> Option<Value> {
-                let network = v["network_prices"].as_array().and_then(|rows| {
-                    rows.iter()
-                        .find(|row| row["gateway_tier"] == view["operation"]["gateway_tier"])
-                })?;
-                let fields = [
-                    "instance_creation_charge_microusd",
-                    "balance_reservation_microusd",
-                    "base_price_microusd_per_month",
-                    "full_utilization_price_microusd_per_month",
-                ];
-                for value in fields.iter().map(|key| &v[*key]).chain([
-                    &network["gateway_base_charge_microusd_per_month"],
-                    &network["combined_microusd_per_tib"],
-                ]) {
-                    value.as_str()?.parse::<u64>().ok()?;
-                }
-                // The larger root disk the request names, with what it adds:
-                // offered only while a host has room for it.
-                let disk = &view["operation"]["root_disk_bytes"];
-                let disk = if disk.is_null() || *disk == v["root_disk_bytes"] {
-                    Value::Null
-                } else {
-                    let option = v["root_disk_options"]
-                        .as_array()?
-                        .iter()
-                        .find(|option| option["root_disk_bytes"] == *disk)?;
-                    let extra = &option["extra_microusd_per_month"];
-                    let reservation = &option["extra_reservation_microusd"];
-                    for value in [extra, reservation] {
-                        value.as_str()?.parse::<u64>().ok()?;
-                    }
-                    json!({"bytes":disk,"extra":extra,"reservation":reservation})
-                };
-                Some(
-                    json!({"disk":disk,"creation":v["instance_creation_charge_microusd"],"reservation":v["balance_reservation_microusd"],"base":v["base_price_microusd_per_month"],"cpu":v["full_utilization_price_microusd_per_month"],"network":network}),
-                )
-            };
-            let reviewed = quote(&op.review["destination"]);
-            let current = quote(&offering);
+            let operation = &view["operation"];
+            let kind = &op.review["backup"]["kind"];
+            let reviewed = restore_creation_quote(&op.review["destination"], operation, kind);
+            let current = restore_creation_quote(&offering, operation, kind);
             if reviewed.is_none() || current.is_none() {
                 return Err(Failure::new(
                     "price_unavailable",

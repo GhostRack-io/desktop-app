@@ -877,15 +877,24 @@ main:focus{outline:none}
 @media(pointer:coarse){.choice-list__items .btn--icon{inline-size:2.75rem;min-block-size:2.75rem}}
 
 @supports (appearance:base-select) and selector(::picker(select)){
-.field select.flag-options,.field select.flag-options::picker(select){appearance:base-select}
-.field select.flag-options::picker-icon,.flag-select>.flag{display:none}
+.field select:is(.flag-options,.priced-options),.field select:is(.flag-options,.priced-options)::picker(select){appearance:base-select}
+.field select:is(.flag-options,.priced-options)::picker-icon,.flag-select>.flag{display:none}
 .flag-select .field select.flag-options{padding-inline-start:var(--field-pad)}
-.field select.flag-options>button{min-inline-size:0}
-.field select.flag-options selectedcontent{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.field select.flag-options::picker(select){inline-size:anchor-size(width);max-inline-size:calc(100vi - 2 * var(--space-4));padding:var(--space-1);border:var(--border) solid var(--color-border-strong);border-radius:var(--radius);background:var(--color-solid);color:var(--color-text);box-shadow:var(--shadow-2)}
-.field select.flag-options option{min-block-size:var(--control-height);padding:.375rem var(--field-pad);border-radius:var(--radius-sm);align-items:center;white-space:normal;overflow-wrap:anywhere}
-.field select.flag-options option:is(:hover,:focus-visible){background:var(--color-hover)}
+.field select:is(.flag-options,.priced-options)>button{min-inline-size:0}
+.field select:is(.flag-options,.priced-options) selectedcontent{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.field select:is(.flag-options,.priced-options)::picker(select){inline-size:anchor-size(width);max-inline-size:calc(100vi - 2 * var(--space-4));padding:var(--space-1);border:var(--border) solid var(--color-border-strong);border-radius:var(--radius);background:var(--color-solid);color:var(--color-text);box-shadow:var(--shadow-2)}
+.field select:is(.flag-options,.priced-options) option{min-block-size:var(--control-height);padding:.375rem var(--field-pad);border-radius:var(--radius-sm);align-items:center;white-space:normal;overflow-wrap:anywhere}
+.field select:is(.flag-options,.priced-options) option:is(:hover,:focus-visible){background:var(--color-hover)}
 .field select.flag-options option::checkmark{order:1;margin-inline-start:auto;padding-inline-start:var(--space-2)}
+.field select.priced-options>button{inline-size:100%}
+.field select.priced-options option::checkmark{display:none}
+.field select.priced-options option:checked{font-weight:var(--weight-medium);box-shadow:inset 0 0 0 var(--border) var(--color-border-strong)}
+.priced-options .option-parts{display:flex;flex:1;min-inline-size:0;justify-content:space-between;align-items:center;gap:var(--field-pad)}
+.priced-options .option-parts__fallback{display:none}
+.priced-options selectedcontent .option-parts__value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.priced-options .option-parts__price{margin-inline-start:auto;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.priced-options .option-parts__price>span{display:inline-block}
+@media(max-width:40em){.priced-options .option-parts__price>span{display:block}}
 }
 .field :is(input,select,textarea):not(:disabled,[readonly]):hover{border-color:var(--color-text)}
 

@@ -34,23 +34,22 @@ test('conversion rates print exactly without floating point',()=>{
   assert.equal(usdRate(null),'—');
   assert.equal(usdRate('1e3'),'—');
 });
-test('a new instance\'s charges price traffic per TB',()=>{
-  const offering={instance_creation_charge_microusd:'10000',balance_reservation_microusd:'2000000',base_price_microusd_per_month:'5000000',full_utilization_price_microusd_per_month:'9000000',
-    network_prices:[{gateway_tier:null,setup_fee_microusd:'0',gateway_base_charge_microusd_per_month:'1000000',combined_microusd_per_tib:'5000000'},{gateway_tier:'dedicated',setup_fee_microusd:'3000000',combined_microusd_per_tib:'7500000'}]};
-  assert.deepEqual(offeringPriceFacts(offering,{}),[
+test('a new instance displays the checked prices per month and per TB',()=>{
+  const quote={creation:'10000',reservation:'2000000',base:'5000000',cpu:'9000000',gateway:'1000000',traffic:'5000000',disk_adjustment:'0',network:{setup_fee_microusd:'0'}};
+  assert.deepEqual(offeringPriceFacts({}, {}, quote),[
     ['Creation charge','$0.01'],['Balance reserved','$2.00'],['Base / 30-day month','$5.00'],['At full CPU use / month','$9.00'],['Gateway base / month','$1.00'],['Traffic / TB','$5.00'],
   ]);
-  const dedicated=offeringPriceFacts(offering,{gateway_tier:'dedicated'});
+  const dedicated=offeringPriceFacts({}, {}, {...quote,traffic:'7500000',network:{setup_fee_microusd:'3000000'}});
   assert.deepEqual(dedicated[1],['Setup fee','$3.00']);
   assert.deepEqual(dedicated.at(-1),['Traffic / TB','$7.50']);
 });
-test('a larger root disk is named with its extra and counted in the charges',()=>{
+test('a discounted root disk shows the subtraction and controller-computed charges',()=>{
   const GiB=2**30;
-  const offering={root_disk_bytes:80*GiB,instance_creation_charge_microusd:'10000',balance_reservation_microusd:'2000000',base_price_microusd_per_month:'5000000',full_utilization_price_microusd_per_month:'9000000',
-    root_disk_options:[{root_disk_bytes:160*GiB,extra_microusd_per_month:'1050000',extra_reservation_microusd:'50000'}],network_prices:[{gateway_tier:null,gateway_base_charge_microusd_per_month:'0',combined_microusd_per_tib:'5000000'}]};
-  const larger=offeringPriceFacts(offering,{root_disk_bytes:160*GiB});
-  assert.deepEqual(larger.slice(0,5),[['Disk','160 GiB · +$1.05/month'],['Creation charge','$0.01'],['Balance reserved','$2.05'],['Base / 30-day month','$6.05'],['At full CPU use / month','$10.05']]);
-  assert.deepEqual(offeringPriceFacts(offering,{root_disk_bytes:80*GiB}),offeringPriceFacts(offering,{}));
-  // No host has room for it any more.
-  assert.deepEqual(offeringPriceFacts(offering,{root_disk_bytes:320*GiB}).slice(0,4),[['Disk','320 GiB · —'],['Creation charge','$0.01'],['Balance reserved','—'],['Base / 30-day month','—']]);
+  const offering={root_disk_bytes:80*GiB};
+  const operation={root_disk_bytes:43*GiB};
+  const quote={disk_adjustment:'-525001',creation:'10000',reservation:'2000000',base:'4474999',cpu:'8474999',gateway:'0',traffic:'5000000'};
+  assert.deepEqual(offeringPriceFacts(offering,operation,quote).slice(0,5),[
+    ['Disk','43 GiB · −$0.525001/month'],['Creation charge','$0.01'],['Balance reserved','$2.00'],['Base / 30-day month','$4.474999'],['At full CPU use / month','$8.474999'],
+  ]);
+  assert.deepEqual(offeringPriceFacts(offering,operation,null).slice(0,4),[['Disk','43 GiB · —'],['Creation charge','—'],['Balance reserved','—'],['Base / 30-day month','—']]);
 });
