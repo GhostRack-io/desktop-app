@@ -963,6 +963,9 @@ input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-ou
 .choice--current>.choice__input:not(:checked)+.choice__label{border:var(--border-thick) solid var(--color-glass-edge-current);background:var(--glass-card);color:var(--color-text)}
 .choice--upgrade>.choice__input:not(:checked)+.choice__label{border-width:var(--border-thick);border-color:var(--color-glass-edge-upgrade)}
 .choice__title{font-weight:var(--weight-bold)}
+.choice__label--linked label::after{content:"";position:absolute;inset:0}
+.choice__doc{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;inline-size:1.5rem;block-size:1.5rem;margin-inline-start:.25rem;vertical-align:middle}
+.choice__doc .icon{inline-size:.875rem;block-size:.875rem}
 
 .field :is(.choice__version,select[name^="gateway_bandwidth"]){inline-size:auto;min-inline-size:14rem;max-inline-size:100%;justify-self:start}
 .field select[name^="gateway_bandwidth"]{min-inline-size:min(16rem,100%)}
