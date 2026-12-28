@@ -891,10 +891,11 @@ main:focus{outline:none}
 .field select.priced-options option:checked{font-weight:var(--weight-medium);box-shadow:inset 0 0 0 var(--border) var(--color-border-strong)}
 .priced-options .option-parts{display:flex;flex:1;min-inline-size:0;justify-content:space-between;align-items:center;gap:var(--field-pad)}
 .priced-options .option-parts__fallback{display:none}
-.priced-options selectedcontent .option-parts__value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.priced-options selectedcontent .option-parts__value{white-space:normal;overflow-wrap:anywhere}
+.priced-options .option-parts__name{display:inline-block;max-inline-size:100%}
 .priced-options .option-parts__price{margin-inline-start:auto;text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
 .priced-options .option-parts__price>span{display:inline-block}
-@media(max-width:40em){.priced-options .option-parts__price>span{display:block}}
+@media not all and (min-width:40em){.priced-options .option-parts__price>span{display:block}}
 }
 .field :is(input,select,textarea):not(:disabled,[readonly]):hover{border-color:var(--color-text)}
 
