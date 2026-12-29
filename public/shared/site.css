@@ -2568,7 +2568,7 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
     .public-host__figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .graphs--compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  @media (max-width: 30em) {
+  @media not all and (min-width: 30em) {
     .public-host__table .meter { display: none; }
   }
 }
