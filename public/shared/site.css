@@ -2585,9 +2585,13 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
   .graph--compact .graph__svg { block-size: 4.75rem; }
   .graph--compact .graph__empty { block-size: auto; min-block-size: 2.5rem; justify-content: start; }
   @media not all and (min-width: 24em) {
-    .public-host__head { grid-template-areas: "hardware hardware" "facts id"; }
-    .public-host__id { align-self: end; }
-    .public-host__facts .meter { display: none; }
+    .public-host__head { grid-template-areas: "hardware hardware" "facts facts" "id id"; }
+    .public-host :is(.public-host__facts, .public-host__group) .meter { display: none; }
+    .public-host__group > div { display: block; }
+    .public-host__group :is(dt, dd) { display: inline; }
+    .public-host__group dt { margin-inline-end: var(--space-2); }
+    .public-host__values > span { display: inline-block; margin-inline-end: var(--space-2); }
+    .graph--compact .graph__svg { block-size: 4.25rem; }
   }
   @media (min-width: 48em) {
     .public-host__figures { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
