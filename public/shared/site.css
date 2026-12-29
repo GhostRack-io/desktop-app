@@ -2592,13 +2592,14 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
     .public-host__group dt { margin-inline-end: var(--space-2); }
     .public-host__values > span { display: inline-block; margin-inline-end: var(--space-2); }
     .graph--compact .graph__svg { block-size: 4.25rem; }
-  }
-  @media not all and (min-width: 24em), (min-width: 48em) and (max-width: 64em) {
     .graph--compact .graph__tick--intermediate { display: none; }
   }
   @media (min-width: 48em) {
     .public-host__figures { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
     .graphs--compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media not all and (min-width: 65em) {
+      .graph--compact .graph__tick--intermediate { display: none; }
+    }
   }
   @media (min-width: 67em) {
     .public-host__head { grid-template-columns: minmax(0, 1fr) auto; }
