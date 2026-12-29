@@ -2592,6 +2592,7 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
     .public-host__group dt { margin-inline-end: var(--space-2); }
     .public-host__values > span { display: inline-block; margin-inline-end: var(--space-2); }
     .graph--compact .graph__svg { block-size: 4.25rem; }
+    .graph--compact .graph__tick--intermediate { display: none; }
   }
   @media (min-width: 48em) {
     .public-host__figures { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
