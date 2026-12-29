@@ -958,6 +958,8 @@ input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-ou
 .choices>legend{padding-block-end:var(--space-2)}
 .choices--solo{grid-template-columns:minmax(0,1fr)}
 .choices--pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+
+.choices--templates{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(15rem,(100% - var(--space-2))/2)),1fr))}
 .choice{position:relative;display:grid}
 .choice__input{position:absolute;inset-inline-start:var(--space-4);inset-block-start:1.125rem;z-index:1;margin:0;accent-color:var(--color-accent)}
 .choice__label{display:grid;align-content:start;gap:.25rem;padding:var(--space-4) var(--space-4) var(--space-4) 2.875rem;border:var(--border) solid var(--color-glass-bar-edge);background:var(--glass-card);box-shadow:var(--glass-card-lift);cursor:pointer;border-radius:var(--radius)}
@@ -971,6 +973,11 @@ input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-ou
 .choice--current>.choice__input:not(:checked)+.choice__label{border:var(--border-thick) solid var(--color-glass-edge-current);background:var(--glass-card);color:var(--color-text)}
 .choice--upgrade>.choice__input:not(:checked)+.choice__label{border-width:var(--border-thick);border-color:var(--color-glass-edge-upgrade)}
 .choice__title{font-weight:var(--weight-bold)}
+.choices--templates .choice__title{display:flex;align-items:center}
+.choices--templates .choice__input,.choices--templates .choice__title .os-icon{inset-block-start:50%;transform:translateY(-50%)}
+.choice__label--linked label::after{content:"";position:absolute;inset:0}
+.choice__doc{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;inline-size:1.5rem;block-size:1.5rem;margin-inline-start:.25rem}
+.choice__doc .icon{inline-size:.875rem;block-size:.875rem}
 
 .field :is(.choice__version,select[name^="gateway_bandwidth"]){inline-size:auto;min-inline-size:14rem;max-inline-size:100%;justify-self:start}
 .field select[name^="gateway_bandwidth"]{min-inline-size:min(16rem,100%)}
