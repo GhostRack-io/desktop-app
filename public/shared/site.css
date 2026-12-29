@@ -2534,8 +2534,7 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
   }
   .public-host__head {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "hardware id" "facts facts";
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: var(--space-2) var(--space-3);
     margin-inline: calc(-1 * var(--card-pad));
@@ -2544,12 +2543,11 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
     border-start-start-radius: inherit;
     border-start-end-radius: inherit;
   }
-  .public-host__hardware { grid-area: hardware; display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; }
+  .public-host__hardware { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; }
   .public-host__hardware .av { flex: none; block-size: 1.5rem; }
   .public-host__hardware h2 { overflow-wrap: anywhere; }
-  .public-host__id { grid-area: id; justify-self: end; }
+  .public-host__hardware code { font-size: var(--text-xs); font-weight: var(--weight-regular); white-space: nowrap; }
   .public-host__facts {
-    grid-area: facts;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -2585,7 +2583,6 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
   .graph--compact .graph__svg { block-size: 4.75rem; }
   .graph--compact .graph__empty { block-size: auto; min-block-size: 2.5rem; justify-content: start; }
   @media not all and (min-width: 24em) {
-    .public-host__head { grid-template-areas: "hardware hardware" "facts facts" "id id"; }
     .public-host :is(.public-host__facts, .public-host__group) .meter { display: none; }
     .public-host__group > div { display: block; }
     .public-host__group :is(dt, dd) { display: inline; }
@@ -2599,9 +2596,6 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
     .graphs--compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (min-width: 67em) {
-    .public-host__head {
-      grid-template-columns: minmax(0, 1fr) auto auto;
-      grid-template-areas: "hardware facts id";
-    }
+    .public-host__head { grid-template-columns: minmax(0, 1fr) auto; }
   }
 }
