@@ -827,7 +827,7 @@ fn restore_creation_quote(offering: &Value, operation: &Value, kind: &Value) -> 
     let bandwidth_price =
         bandwidth.map_or(Some(0), |offer| amount(&offer["extra_microusd_per_month"]))?;
     let disk = &operation["root_disk_bytes"];
-    let (disk_adjustment, legacy_hold) = if disk.is_null() || *disk == offering["root_disk_bytes"] {
+    let (disk_adjustment, legacy_hold) = if disk.is_null() {
         (0, 0)
     } else {
         restore_disk_adjustment(offering, disk, kind)?
@@ -884,6 +884,9 @@ fn restore_disk_adjustment(offering: &Value, disk: &Value, kind: &Value) -> Opti
     const GIB: u64 = 1 << 30;
     let bytes = disk.as_u64()?;
     let standard = offering["root_disk_bytes"].as_u64()?;
+    if bytes == standard {
+        return Some((0, 0));
+    }
     if let Some(rate) = offering["root_disk_rate"].as_object() {
         let step = match offering["root_storage_backend"].as_str() {
             Some("lvm_thin") => 4 << 20,
@@ -2838,6 +2841,13 @@ mod tests {
             Some((-625_000, 0))
         );
         assert!(restore_disk_adjustment(&offering, &json!(3277 * mib), &vm).is_none());
+        offering["root_disk_bytes"] = json!(6401 * mib);
+        assert_eq!(
+            restore_disk_adjustment(&offering, &json!(6401 * mib), &vm),
+            Some((0, 0))
+        );
+        assert!(restore_disk_adjustment(&offering, &json!(6404 * mib), &vm).is_none());
+        offering["root_disk_bytes"] = json!(6400 * mib);
         offering["root_storage_backend"] = json!("preallocated_file");
         assert_eq!(
             restore_disk_adjustment(&offering, &json!(3277 * mib), &vm),
