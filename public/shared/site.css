@@ -2527,8 +2527,8 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,1fr)}
 .schedule-save{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-4)}
 
+
 @layer components {
-  
   .public-hosts { display: grid; gap: var(--space-3); }
   .offer-card.public-host {
     grid-template-columns: minmax(0, 1fr);
@@ -2560,7 +2560,7 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
   .public-host__facts > div { text-align: end; white-space: nowrap; }
   .public-host__facts dd { font-size: var(--text-sm); }
   .public-host__figures { display: grid; align-items: start; gap: var(--space-2) var(--space-5); }
-  .public-host__group { display: grid; }
+  .public-host__group { display: grid; grid-template-columns: minmax(0, 1fr); }
   .public-host__group > div {
     display: flex;
     flex-wrap: wrap;
@@ -2573,7 +2573,7 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
   .public-host__group dt { font-weight: var(--weight-medium); }
   .public-host__values { display: flex; flex-wrap: wrap; gap: .125rem var(--space-2); color: var(--color-text-muted); }
   .public-host__values .figure-number { color: var(--color-text); }
-  .public-host__type { color: var(--color-text-muted); font-weight: var(--weight-regular); white-space: nowrap; }
+  .public-host__type { color: var(--color-text-muted); font-weight: var(--weight-regular); overflow-wrap: anywhere; }
   .public-host__offers { padding-block-start: var(--space-1); }
   .public-host__offers > summary { padding-block: .1875rem; }
   .public-host__offers[open] > summary { margin-block-end: var(--space-1); }
@@ -2592,6 +2592,8 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
     .public-host__group dt { margin-inline-end: var(--space-2); }
     .public-host__values > span { display: inline-block; margin-inline-end: var(--space-2); }
     .graph--compact .graph__svg { block-size: 4.25rem; }
+  }
+  @media not all and (min-width: 24em), (min-width: 48em) and (max-width: 64em) {
     .graph--compact .graph__tick--intermediate { display: none; }
   }
   @media (min-width: 48em) {
