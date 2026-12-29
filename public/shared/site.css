@@ -651,6 +651,7 @@ main:focus{outline:none}
 
 @media not all and (min-width:40em){.toolbar--power[data-mark]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar--power[data-mark] :is(.action,.btn){display:flex;inline-size:100%}}
 .form{display:grid;gap:var(--space-5);max-inline-size:40rem}
+.form--wide{max-inline-size:52rem}
 
 .form div:is([data-part],[data-for]):not(.field){display:contents}
 .prose{max-inline-size:var(--measure)}
