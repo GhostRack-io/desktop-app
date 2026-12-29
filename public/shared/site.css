@@ -2232,6 +2232,7 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 @media not all and (min-width:48em){.vpn-ports{padding-block-start:var(--space-4);border-block-start:var(--border) solid var(--color-divider)}}
 .ruled{padding-block-start:var(--space-4);border-block-start:var(--border) solid var(--color-divider)}
 .settings-form .action{flex-direction:column;align-items:flex-start;gap:var(--space-3)}
+.settings-form>.action[data-action="instance.change_gateway"]{display:grid;grid-template-columns:minmax(0,1fr);justify-self:stretch}
 
 .settings-more>summary{inline-size:fit-content;max-inline-size:100%;list-style:none}
 .settings-more>summary::-webkit-details-marker{display:none}
