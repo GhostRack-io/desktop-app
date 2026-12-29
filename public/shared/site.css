@@ -1974,6 +1974,7 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 
 .field-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-4) var(--space-5)}
 .field-row--pair>.field{flex:1 1 16rem}
+.field-row--pair>.field>select{inline-size:100%}
 
 .form>.field-row--pair{row-gap:var(--space-5)}
 .field--size{grid-template-columns:minmax(0,1fr)}
