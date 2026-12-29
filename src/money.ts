@@ -37,6 +37,15 @@ export function topUpUsd(amount: unknown, rate: unknown): string | null {
 }
 export function memoBytes(text: string): number { return new TextEncoder().encode(text).length; }
 export function escape(text: unknown): string { return String(text ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]!)); }
+function diskSize(bytes: string | number): string {
+  const value = BigInt(bytes), mib = 1n << 20n, gib = 1n << 30n;
+  if (value % mib) return `${Number(value) / 2 ** 30} GiB`;
+  const fraction = value % gib * 10_000n;
+  if (value < gib || fraction % gib) return `${value / mib} MiB`;
+  const digits = String(fraction / gib).padStart(4, '0').replace(/0+$/, '');
+  return `${value / gib}${digits ? '.' + digits : ''} GiB`;
+}
+
 /** Render the exact charges computed and rechecked by the desktop controller. */
 export function offeringPriceFacts(offering: any, operation: any, quote: any): [string, string][] {
   const bytes = operation.root_disk_bytes;
@@ -44,7 +53,7 @@ export function offeringPriceFacts(offering: any, operation: any, quote: any): [
   const change = quote ? BigInt(quote.disk_adjustment) : undefined;
   const adjustment = change == null ? '—' : (change > 0n ? '+' : '') + usdExact(change) + '/month';
   return [
-    ...(disk ? [['Disk', (bytes / 2 ** 30) + ' GiB · ' + adjustment] as [string, string]] : []),
+    ...(disk ? [['Disk', diskSize(bytes) + ' · ' + adjustment] as [string, string]] : []),
     ['Creation charge', usdExact(quote?.creation)],
     ...(/^[1-9]\d*$/.test(String(quote?.network?.setup_fee_microusd ?? '')) ? [['Setup fee', usdExact(quote.network.setup_fee_microusd)] as [string, string]] : []),
     ['Balance reserved', usdExact(quote?.reservation)],

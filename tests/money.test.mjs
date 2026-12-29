@@ -53,3 +53,10 @@ test('a discounted root disk shows the subtraction and controller-computed charg
   ]);
   assert.deepEqual(offeringPriceFacts(offering,operation,null).slice(0,4),[['Disk','43 GiB · —'],['Creation charge','—'],['Balance reserved','—'],['Base / 30-day month','—']]);
 });
+
+
+test('restore approval shows exact fractional and custom root disk sizes', () => {
+  const standard = 6400 * 2 ** 20;
+  assert.deepEqual(offeringPriceFacts({root_disk_bytes: standard}, {root_disk_bytes: 4800 * 2 ** 20}, {disk_adjustment: '-625000'})[0], ['Disk', '4.6875 GiB · −$0.625/month']);
+  assert.deepEqual(offeringPriceFacts({root_disk_bytes: standard}, {root_disk_bytes: 3277 * 2 ** 20}, null)[0], ['Disk', '3277 MiB · —']);
+});

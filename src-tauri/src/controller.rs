@@ -885,7 +885,12 @@ fn restore_disk_adjustment(offering: &Value, disk: &Value, kind: &Value) -> Opti
     let bytes = disk.as_u64()?;
     let standard = offering["root_disk_bytes"].as_u64()?;
     if let Some(rate) = offering["root_disk_rate"].as_object() {
-        if !bytes.is_multiple_of(GIB)
+        let step = match offering["root_storage_backend"].as_str() {
+            Some("lvm_thin") => 4 << 20,
+            Some("preallocated_file") => 1 << 20,
+            _ => GIB,
+        };
+        if !bytes.is_multiple_of(step)
             || bytes < standard.div_ceil(2)
             || bytes > standard.saturating_mul(4)
         {
@@ -2775,7 +2780,7 @@ impl Controller {
 mod tests {
     use serde_json::json;
 
-    use super::{restore_creation_quote, utc_seconds};
+    use super::{restore_creation_quote, restore_disk_adjustment, utc_seconds};
 
     #[test]
     fn a_discounted_restore_keeps_the_admission_network_hold() {
@@ -2814,6 +2819,30 @@ mod tests {
             assert_eq!(quote["base"], "3675000");
             assert_eq!(quote["reservation"], reserve, "{mode} {tier}");
         }
+    }
+
+    #[test]
+    fn a_fractional_restore_checks_the_approved_disk_against_storage_terms() {
+        let mib = 1_u64 << 20;
+        let mut offering = json!({
+            "root_storage_backend": "lvm_thin",
+            "root_disk_bytes": 6400 * mib,
+            "root_disk_floors": {"vm": 3200 * mib},
+            "root_disk_rate": {"microusd_numerator": "2500000", "bytes_denominator": 6400 * mib},
+            "minimum_instance_reservation_microusd": "1000000",
+            "instance_reservation_days": 30
+        });
+        let vm = json!("vm");
+        assert_eq!(
+            restore_disk_adjustment(&offering, &json!(4800 * mib), &vm),
+            Some((-625_000, 0))
+        );
+        assert!(restore_disk_adjustment(&offering, &json!(3277 * mib), &vm).is_none());
+        offering["root_storage_backend"] = json!("preallocated_file");
+        assert_eq!(
+            restore_disk_adjustment(&offering, &json!(3277 * mib), &vm),
+            Some((-1_219_921, 0))
+        );
     }
 
     /// Ghost's UTC times, with or without a fraction of a second, and
