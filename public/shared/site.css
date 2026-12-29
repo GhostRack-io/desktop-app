@@ -951,16 +951,13 @@ input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-ou
 .check input{flex-shrink:0;inline-size:1.125rem;block-size:1.125rem;min-block-size:0;margin:.1875rem 0 0;padding:0;border:0;background:none;accent-color:var(--color-accent)}
 .field>.check input{margin-block-start:max(0rem,calc((var(--text-label) * var(--leading) - 1.125rem) / 2))}
 .check__text{display:grid;gap:var(--space-1)}
-.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--choice-min,12rem)),1fr));gap:var(--space-2)}
+.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12rem),1fr));gap:var(--space-2)}
 
 .field>legend+:not([type=hidden]),.field>legend+[type=hidden]+*{margin-block-start:var(--space-2)}
 
 .choices>legend{padding-block-end:var(--space-2)}
 .choices--solo{grid-template-columns:minmax(0,1fr)}
-.choices--pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--choice-min,15rem)),1fr))}
-.choices--roomy{--choice-min:18.75rem}
-.choices--wide{--choice-min:21rem}
-.choices--wider{--choice-min:22.125rem}
+.choices--pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
 
 .choices--templates{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(15rem,(100% - var(--space-2))/2)),1fr))}
 .choice{position:relative;display:grid}
@@ -1266,25 +1263,25 @@ ul.tag-list{margin:0;padding:0;list-style:none}
 
 .data-table thead th.wraps{white-space:normal}
 @media not all and (min-width:40em){
-.data-table,.data-table :is(caption,tbody,tfoot,th,td){display:block}
-.data-table thead{position:absolute;inline-size:var(--border);block-size:var(--border);overflow:hidden;clip:rect(0 0 0 0)}
-.data-table tr{display:flex;flex-wrap:wrap;align-items:baseline;padding:var(--space-1) var(--table-inset,0) var(--space-2);border-block-end:var(--border) solid var(--color-divider)}
-.data-table tr::after{content:"";order:1;flex-basis:100%}
-.data-table :is(th,td),.data-table :is(th,td):is(:first-child,:last-child){padding:var(--space-2) 0;border:0;background:none;text-align:start}
-.data-table :is(tbody,tfoot) th{flex:1 1 0;min-inline-size:min(100%,10rem);padding-block:var(--space-3) var(--space-2);padding-inline-end:var(--space-3);font-size:var(--text-md)}
-.data-table td{order:2;flex:1 0 50%;padding-inline-end:var(--space-3)}
-.data-table td::before{content:attr(data-label);content:attr(data-label) / "";display:block;margin-block-end:.125rem;color:var(--color-text-muted)}
-.data-table :is(.is-empty,td:empty){display:none}
-.data-table .nowrap{flex-basis:100%}
-.data-table .card-key{display:contents}
-.data-table :is(.card-key,.act,.entry)::before{content:none}
-.data-table .num{text-align:start}
-.data-table .card-key>:first-child{margin-inline-start:auto}
-.data-table .card-key>.money{font-size:var(--text-lg)}
-.data-table .card-key>:not(:first-child){flex-basis:100%;margin-block-end:var(--space-2)}
-.data-table td.av-cell{flex:1 1 0;inline-size:auto;max-inline-size:max-content}
-.data-table td.av-cell .av{min-inline-size:2rem;max-inline-size:calc(100% - var(--space-2))}
-.data-table td.av-cell+th{min-inline-size:min(100%,6rem)}
+.data-table:where(:not(.data-table--columns)),.data-table:where(:not(.data-table--columns)) :is(caption,tbody,tfoot,th,td){display:block}
+.data-table:where(:not(.data-table--columns)) thead{position:absolute;inline-size:var(--border);block-size:var(--border);overflow:hidden;clip:rect(0 0 0 0)}
+.data-table:where(:not(.data-table--columns)) tr{display:flex;flex-wrap:wrap;align-items:baseline;padding:var(--space-1) var(--table-inset,0) var(--space-2);border-block-end:var(--border) solid var(--color-divider)}
+.data-table:where(:not(.data-table--columns)) tr::after{content:"";order:1;flex-basis:100%}
+.data-table:where(:not(.data-table--columns)) :is(th,td),.data-table:where(:not(.data-table--columns)) :is(th,td):is(:first-child,:last-child){padding:var(--space-2) 0;border:0;background:none;text-align:start}
+.data-table:where(:not(.data-table--columns)) :is(tbody,tfoot) th{flex:1 1 0;min-inline-size:min(100%,10rem);padding-block:var(--space-3) var(--space-2);padding-inline-end:var(--space-3);font-size:var(--text-md)}
+.data-table:where(:not(.data-table--columns)) td{order:2;flex:1 0 50%;padding-inline-end:var(--space-3)}
+.data-table:where(:not(.data-table--columns)) td::before{content:attr(data-label);content:attr(data-label) / "";display:block;margin-block-end:.125rem;color:var(--color-text-muted)}
+.data-table:where(:not(.data-table--columns)) :is(.is-empty,td:empty){display:none}
+.data-table:where(:not(.data-table--columns)) .nowrap{flex-basis:100%}
+.data-table:where(:not(.data-table--columns)) .card-key{display:contents}
+.data-table:where(:not(.data-table--columns)) :is(.card-key,.act,.entry)::before{content:none}
+.data-table:where(:not(.data-table--columns)) .num{text-align:start}
+.data-table:where(:not(.data-table--columns)) .card-key>:first-child{margin-inline-start:auto}
+.data-table:where(:not(.data-table--columns)) .card-key>.money{font-size:var(--text-lg)}
+.data-table:where(:not(.data-table--columns)) .card-key>:not(:first-child){flex-basis:100%;margin-block-end:var(--space-2)}
+.data-table:where(:not(.data-table--columns)) td.av-cell{flex:1 1 0;inline-size:auto;max-inline-size:max-content}
+.data-table:where(:not(.data-table--columns)) td.av-cell .av{min-inline-size:2rem;max-inline-size:calc(100% - var(--space-2))}
+.data-table:where(:not(.data-table--columns)) td.av-cell+th{min-inline-size:min(100%,6rem)}
 }
 
 @media (min-width:40em){@media not all and (min-width:48em){
@@ -1753,11 +1750,10 @@ html{--sticky-top:calc(var(--bar-height) + var(--border))}
 .filters__more>summary::after{content:"";inline-size:.375rem;block-size:.375rem;margin-block-start:-.1875rem;border:solid currentColor;border-width:0 .09375rem .09375rem 0;transform:rotate(45deg)}
 .filters__more[open]>summary::after{margin-block-start:.1875rem;transform:rotate(-135deg)}
 .filters__advanced{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));align-items:end;gap:var(--space-3);margin-block-start:var(--space-3)}
-@media (min-width:64em){.filters__advanced>.field--wide{grid-column:span 3}}
 
 @media (min-width:48em){:is(.offer-list>.filters,.offer-list>.filters>.filters__body){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:64em){:is(.offer-list>.filters,.offer-list>.filters>.filters__body){grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (min-width:100em){:is(.offer-list>.filters,.offer-list>.filters>.filters__body){grid-template-columns:minmax(0,1.8fr) repeat(4,minmax(9.75rem,.8fr)) repeat(2,minmax(8rem,.8fr)) auto}}
+@media (min-width:80em){:is(.offer-list>.filters,.offer-list>.filters>.filters__body){grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) repeat(3,minmax(0,.8fr)) repeat(2,minmax(8rem,.8fr)) auto}}
 @media not all and (min-width:48em){
 :is(.offer-list>.filters,.offer-list>.filters>.filters__body){grid-template-columns:repeat(2,minmax(0,1fr))}
 :is(.offer-list>.filters,.offer-list>.filters>.filters__body)>:is(.field:first-child,.flag-select:first-child,.btn:nth-last-child(2)){grid-column:1 / -1;justify-self:stretch}
@@ -2248,6 +2244,7 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 @media not all and (min-width:40em){.settings-more>:is(.form,form:not(.flow)){padding-inline:var(--space-4)}}
 .settings-form>.action:is([data-action="instance.upgrade"],[data-action="instance.reinstall"]),.action:is([data-action="instance.upgrade"],[data-action="instance.reinstall"])>.settings-more{inline-size:100%;min-inline-size:0}
 .action[data-action="instance.upgrade"]>.settings-more>.form{max-inline-size:none}
+.choices--wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr))}
 
 .prose--wide{max-inline-size:120ch}
 @media (min-width:40em){.data-table .num .cell-note{margin-inline-start:auto}}
@@ -2526,3 +2523,52 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 
 form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,1fr)}
 .schedule-save{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-4)}
+
+@layer components {
+  
+  .public-hosts { display: grid; gap: var(--space-4); }
+  .public-host { grid-template-columns: minmax(0, 1fr); }
+  .public-host__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-5);
+    margin-inline: calc(-1 * var(--card-pad));
+    padding: var(--space-3) var(--card-pad);
+    background: var(--color-surface-sunken);
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+  .public-host__hardware { display: flex; align-items: center; gap: var(--space-3); min-inline-size: 0; }
+  .public-host__hardware .av { flex: none; block-size: 2rem; }
+  .public-host__model { min-inline-size: 0; overflow-wrap: anywhere; }
+  .public-host__facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+  .public-host__facts > div { white-space: nowrap; }
+  .public-host__figures {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-3) var(--space-5);
+  }
+  .public-host__table { --table-inset: var(--space-1); }
+  .public-host__table :is(th, td) { padding: var(--space-2) var(--space-1); }
+  .public-host__history, .public-host__offers { display: grid; gap: var(--space-2); }
+  .public-host__offers ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .public-host__offers .btn { flex-wrap: wrap; gap: var(--space-1) var(--space-2); justify-content: start; }
+  .public-host__offers .btn span { white-space: nowrap; }
+  .graphs--compact { gap: var(--space-3); grid-template-columns: minmax(0, 1fr); }
+  .graph--compact { background: none; border: 0; box-shadow: none; padding: 0; }
+  .graph--compact::after { display: none; }
+  .graph--compact .graph__head { min-block-size: 0; padding-inline-end: 0; }
+  .graph--compact :is(.graph__latest, .graph__legend dd) { font-size: var(--text-sm); }
+  .graph--compact .graph__svg { block-size: 6.25rem; }
+  .graph--compact .graph__empty { block-size: auto; min-block-size: 2.5rem; justify-content: start; }
+  @media (min-width: 48em) {
+    .public-host__figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .graphs--compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 30em) {
+    .public-host__table .meter { display: none; }
+  }
+}
