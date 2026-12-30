@@ -977,8 +977,8 @@ input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-ou
 .choice--current>.choice__input:not(:checked)+.choice__label{border:var(--border-thick) solid var(--color-glass-edge-current);background:var(--glass-card);color:var(--color-text)}
 .choice--upgrade>.choice__input:not(:checked)+.choice__label{border-width:var(--border-thick);border-color:var(--color-glass-edge-upgrade)}
 .choice__title{font-weight:var(--weight-bold)}
-.choices--templates .choice__title{display:flex;align-items:center}
-.choices--templates .choice__input,.choices--templates .choice__title .os-icon{inset-block-start:50%;transform:translateY(-50%)}
+.choices--templates .choice__title,.choice__title--icon{display:flex;align-items:center}
+.choices--templates .choice__input{inset-block-start:50%;transform:translateY(-50%)}
 .choice__label--linked label::after{content:"";position:absolute;inset:0}
 .choice__doc{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;inline-size:1.5rem;block-size:1.5rem;margin-inline-start:.25rem}
 .choice__doc .icon{inline-size:.875rem;block-size:.875rem}
@@ -989,7 +989,7 @@ input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-ou
 .os-icon{vertical-align:-.15em}
 
 .choice__title--icon{padding-inline-end:1.75rem}
-.choice__title .os-icon{position:absolute;inset-block-start:var(--space-4);inset-inline-end:var(--space-4);inline-size:1.25rem;block-size:1.25rem}
+.choice__title .os-icon{position:absolute;inset-inline-end:var(--space-4);inline-size:1.25rem;block-size:1.25rem}
 .os-mono-dark path{fill:var(--os-mono)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--os-mono:currentColor}}
 :root[data-theme="dark"]{--os-mono:currentColor}
@@ -1105,10 +1105,9 @@ main .notice:not(:is(.section,.panel,.login-card,.notification,.message,.flow,di
 
 .state-icon{display:inline-flex;align-items:center;gap:.25em;color:var(--c,var(--color-text-muted));font-size:var(--text-lg)}
 
-.job-icon{display:inline-flex;margin-inline-start:var(--space-2);color:var(--color-accent);font-size:.875rem;vertical-align:middle}
-.job-icon[hidden]{display:none}
-
-.name-icon{margin-inline-start:var(--space-2);color:var(--color-text-muted);font-size:.875rem}
+.name-icon,.job-icon{margin-inline-start:var(--space-2);font-size:.875rem}
+.name-icon{color:var(--color-text-muted)}
+.job-icon{color:var(--color-accent)}
 .state-icon__still{display:none}
 @media (prefers-reduced-motion:no-preference){.state-icon__moving{animation:turn 1.6s linear infinite}}
 @media (prefers-reduced-motion:reduce){.state-icon__moving{display:none}.state-icon__still{display:inline}}
@@ -2326,7 +2325,6 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 
 .evm-networks{grid-template-columns:minmax(0,1fr)}
 @media (min-width:40em){.evm-networks{grid-template-columns:repeat(2,minmax(0,15rem))}}
-.choice__title .chain-pair{position:absolute;inset-block-start:var(--space-4);inset-inline-end:var(--space-4);inline-size:1.5rem;block-size:1.5rem}
 
 .tabs__link>.chain-logo,.chain-duo>.chain-logo{inline-size:1.125em;block-size:1.125em;vertical-align:-.2em}
 .chain-duo{display:inline-flex;vertical-align:-.2em}
@@ -2335,7 +2333,7 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .chain-pair{position:relative;display:inline-block;flex:none;inline-size:1.25em;block-size:1.25em;margin-inline-end:.3em;vertical-align:-.3em}
 .chain-pair>.chain-logo--token{display:block;inline-size:100%;block-size:100%}
 .chain-pair>.chain-logo--chain{position:absolute;inset-inline-end:-.3em;inset-block-end:-.3em;inline-size:55%;block-size:55%;box-sizing:border-box;padding:.0625rem;border-radius:50%;background:var(--color-solid);box-shadow:0 0 0 var(--border) var(--color-border-strong)}
-.choice__title .chain-pair{margin-inline-end:0}
+.choice__title .chain-pair{position:absolute;inset-inline-end:var(--space-4);inline-size:1.5rem;block-size:1.5rem;margin-inline-end:0}
 
 .deposit-network{display:inline-flex;vertical-align:middle;align-items:center;gap:var(--space-2)}
 .deposit-logo{display:inline-flex}
