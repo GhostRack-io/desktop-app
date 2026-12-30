@@ -2596,34 +2596,26 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
   .public-host__tables { display: grid; gap: var(--space-2); }
   .public-host__tables .table-wrap { overflow: visible; }
   .public-host__offers .data-table :is(th, td) { padding-block: .3125rem; }
-  .public-host__offers .data-table td:has(.public-host__offer-disk) { white-space: normal; }
+  .public-host__offer-disk { white-space: normal; }
   .public-host__offer-disk .figure-number { white-space: nowrap; }
   .public-host__offer-disk .tip::after { inset-inline: auto 0; }
   @media not all and (min-width: 40em) {
     .public-host__offer-disk .tip::after { inset-inline: 0 auto; }
   }
-  @supports (grid-template-columns: subgrid) {
-    @media (min-width: 24em) {
-      .public-host__group--capacity { grid-template-columns: minmax(min-content, max-content) repeat(3, max-content); }
-      .public-host__group--cpu { grid-template-columns: repeat(4, max-content); }
-      .public-host__group { column-gap: var(--space-2); }
-      .public-host__group > div, .public-host__group .public-host__values {
-        display: grid;
-        grid-template-columns: subgrid;
-      }
-      .public-host__group > div { grid-column: 1 / -1; }
-      .public-host__group .public-host__values {
-        grid-column: 2 / -1;
-        align-items: baseline;
-        text-align: end;
-        white-space: nowrap;
-      }
-      .public-host__load { text-align: start; }
-      .public-host__load .gauge > span { display: inline-block; inline-size: 6ch; text-align: end; }
+  @media (min-width: 24em) {
+    .public-host__group > div { display: grid; grid-template-columns: 3rem max-content; }
+    .public-host__group--capacity > div { grid-template-columns: minmax(0, 7.5rem) max-content; }
+    .public-host__values {
+      display: grid;
+      grid-template-columns: 6rem 4.625rem 5.125rem;
+      align-items: baseline;
+      text-align: end;
     }
-    @media (24em <= width < 28em) {
-      .public-host__group--capacity { grid-template-columns: repeat(3, max-content); }
-      .public-host__group--capacity :is(dt, .public-host__values) { grid-column: 1 / -1; }
+    .public-host__group--capacity .public-host__values { grid-template-columns: 5.75rem 5.75rem 7rem; }
+    .public-host__load { text-align: start; }
+    .public-host__load .gauge > span { display: inline-block; inline-size: 6ch; text-align: end; }
+    @media not all and (min-width: 28em) {
+      .public-host__group--capacity > div { grid-template-columns: max-content; }
     }
   }
   .graphs--compact { gap: var(--space-2) var(--space-3); grid-template-columns: minmax(0, 1fr); }
@@ -2650,7 +2642,7 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
       .graph--compact .graph__tick--intermediate { display: none; }
     }
   }
-  @media (min-width: 54em) {
+  @media (min-width: 56em) {
     .public-host__figures {
       inline-size: fit-content;
       max-inline-size: 100%;
@@ -2662,10 +2654,6 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
     .public-host__figures { inline-size: auto; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
     .public-host__offers .data-table { table-layout: fixed; }
     .public-host__offers .data-table thead th:nth-child(4) { inline-size: 30%; }
-    @supports (grid-template-columns: subgrid) {
-      .public-host__group--capacity { grid-template-columns: minmax(min-content, max-content) repeat(3, max-content) 1fr; }
-      .public-host__group--cpu { grid-template-columns: repeat(4, max-content) 1fr; }
-      .public-host__group .public-host__values { grid-column-end: -2; }
-    }
+
   }
 }
