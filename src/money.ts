@@ -38,12 +38,16 @@ export function topUpUsd(amount: unknown, rate: unknown): string | null {
 export function memoBytes(text: string): number { return new TextEncoder().encode(text).length; }
 export function escape(text: unknown): string { return String(text ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]!)); }
 function diskSize(bytes: string | number): string {
-  const value = BigInt(bytes), mib = 1n << 20n, gib = 1n << 30n;
-  if (value % mib) return `${Number(value) / 2 ** 30} GiB`;
-  const fraction = value % gib * 10_000n;
-  if (value < gib || fraction % gib) return `${value / mib} MiB`;
-  const digits = String(fraction / gib).padStart(4, '0').replace(/0+$/, '');
-  return `${value / gib}${digits ? '.' + digits : ''} GiB`;
+  const value = BigInt(bytes);
+  const units = ['B', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB', 'EiB'];
+  let unit = 1n, index = 0;
+  while (index + 1 < units.length && value >= unit * 1024n) {
+    unit *= 1024n;
+    index++;
+  }
+  const hundredths = (value * 100n + unit / 2n) / unit;
+  const digits = String(hundredths % 100n).padStart(2, '0').replace(/0+$/, '');
+  return `${hundredths / 100n}${digits ? '.' + digits : ''} ${units[index]}`;
 }
 
 /** Render the exact charges computed and rechecked by the desktop controller. */
