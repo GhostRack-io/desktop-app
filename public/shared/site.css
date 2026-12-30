@@ -2457,7 +2457,7 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .host-more>summary{inline-size:max-content;max-inline-size:100%;cursor:pointer;font-weight:var(--weight-strong)}
 .host-more[open]>summary{margin-block-end:var(--space-2)}
 
-.pricing-terms,.table-well,.host-tables .section{border:var(--border) solid var(--color-divider);border-radius:var(--radius);background:var(--color-glass-well)}
+.pricing-terms,.table-well,.host-tables .section,.graph.graph--compact{border:var(--border) solid var(--color-divider);border-radius:var(--radius);background:var(--color-glass-well)}
 .host-tables .section{--glass-head:none;box-shadow:none}
 .host-tables .section::before,.host-tables .section::after{content:none}
 .table-well>.table-wrap{border-radius:inherit}
@@ -2530,6 +2530,17 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,1fr)}
 .schedule-save{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-4)}
 
+@layer pages {
+  .public-host-filters .filters { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .public-host-filters .filters > .field--wide { grid-column: 1 / -1; }
+  .public-host-filters .filters__apply { grid-column: 2; justify-self: end; }
+  @media (min-width: 42em) {
+    .public-host-filters .filters { grid-template-columns: minmax(0, 24rem) minmax(0, 22rem) 1fr auto; }
+    .public-host-filters .filters > .field--wide { grid-column: auto; }
+    .public-host-filters .filters__apply { grid-column: 3; }
+  }
+  .public-host__place .nowrap { white-space: normal; }
+}
 
 @layer components {
   .public-hosts { display: grid; gap: var(--space-3); }
@@ -2551,7 +2562,9 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
   }
   .public-host__hardware { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; }
   .public-host__hardware .av { flex: none; block-size: 1.5rem; }
-  .public-host__hardware h2 { overflow-wrap: anywhere; }
+  .public-host__identity { display: flex; flex-wrap: wrap; align-items: baseline; gap: .125rem var(--space-3); min-inline-size: 0; }
+  .public-host__identity :is(h2, .public-host__place) { overflow-wrap: anywhere; min-inline-size: 0; }
+  .public-host__place { color: var(--color-text-muted); font-size: var(--text-sm); }
   .public-host__hardware code { font-size: var(--text-xs); font-weight: var(--weight-regular); white-space: nowrap; }
   .public-host__facts {
     display: flex;
@@ -2582,12 +2595,15 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
   .public-host__offers[open] > summary { margin-block-end: var(--space-1); }
   .public-host__offers .data-table :is(th, td) { padding-block: .3125rem; }
   .graphs--compact { gap: var(--space-2) var(--space-3); grid-template-columns: minmax(0, 1fr); }
-  .graph--compact { background: none; border: 0; box-shadow: none; padding: 0; }
+  .graph--compact { box-shadow: none; padding: var(--space-2) var(--space-3) var(--space-1); }
   .graph--compact::after { display: none; }
   .graph--compact .graph__head { min-block-size: 0; padding-inline-end: 0; }
   .graph--compact :is(.graph__latest, .graph__legend dd) { font-size: var(--text-sm); }
   .graph--compact .graph__svg { block-size: 4.75rem; }
   .graph--compact .graph__empty { block-size: auto; min-block-size: 2.5rem; justify-content: start; }
+  @media not all and (min-width: 26em) {
+    .graph--compact .graph__tick--intermediate { display: none; }
+  }
   @media not all and (min-width: 24em) {
     .public-host :is(.public-host__facts, .public-host__group) .meter { display: none; }
     .public-host__group > div { display: block; }
@@ -2595,12 +2611,11 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
     .public-host__group dt { margin-inline-end: var(--space-2); }
     .public-host__values > span { display: inline-block; margin-inline-end: var(--space-2); }
     .graph--compact .graph__svg { block-size: 4.25rem; }
-    .graph--compact .graph__tick--intermediate { display: none; }
   }
   @media (min-width: 48em) {
     .public-host__figures { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
     .graphs--compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    @media not all and (min-width: 65em) {
+    @media not all and (min-width: 72em) {
       .graph--compact .graph__tick--intermediate { display: none; }
     }
   }
