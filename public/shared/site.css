@@ -2540,6 +2540,7 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
     .public-host-filters .filters__apply { grid-column: 3; }
   }
   .public-host__place .nowrap { display: inline-flex; align-items: baseline; white-space: normal; }
+  .public-host__place .nowrap > .flag { align-self: start; margin-block-start: calc((var(--leading) - 1) * .5em); }
 }
 
 @layer components {
