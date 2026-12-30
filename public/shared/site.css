@@ -2531,12 +2531,11 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
 .schedule-save{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-4)}
 
 @layer pages {
-  .public-host-filters .filters { grid-template-columns: 6rem minmax(0, 1fr) auto auto; }
-  .public-host-filters .filters > .field--wide:where(:first-child) { grid-column: 1 / -1; }
-  .public-host-filters .filters > .field--wide:where(:nth-child(3)) { grid-column: 2 / -1; }
+  .public-host-filters .filters { grid-template-columns: minmax(6rem, 7.25rem) minmax(0, 1fr) auto auto; }
+  .public-host-filters .filters > .field--wide { grid-column: 1 / -1; }
   .public-host-filters .filters__apply { grid-column: 3; justify-self: end; }
   @media (min-width: 42em) {
-    .public-host-filters .filters { grid-template-columns: minmax(0, 24rem) 6rem minmax(0, 22rem) 1fr auto; }
+    .public-host-filters .filters { grid-template-columns: minmax(0, 22rem) minmax(0, 24rem) 7.25rem 1fr auto; }
     .public-host-filters .filters > .field--wide { grid-column: auto; }
     .public-host-filters .filters__apply { grid-column: 4; }
   }
