@@ -1108,7 +1108,7 @@ main .notice:not(:is(.section,.panel,.login-card,.notification,.message,.flow,di
 .job-icon{display:inline-flex;margin-inline-start:var(--space-2);color:var(--color-accent);font-size:.875rem;vertical-align:middle}
 .job-icon[hidden]{display:none}
 
-.name-icon{display:inline-flex;margin-inline-start:var(--space-2);color:var(--color-text-muted);font-size:.875rem;vertical-align:middle}
+.name-icon{margin-inline-start:var(--space-2);color:var(--color-text-muted);font-size:.875rem}
 .state-icon__still{display:none}
 @media (prefers-reduced-motion:no-preference){.state-icon__moving{animation:turn 1.6s linear infinite}}
 @media (prefers-reduced-motion:reduce){.state-icon__moving{display:none}.state-icon__still{display:inline}}
