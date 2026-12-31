@@ -1485,6 +1485,10 @@ ul.tag-list{margin:0;padding:0;list-style:none}
 .graph__refresh:hover{background:var(--color-surface-sunken);color:var(--color-text)}
 .graph__refresh[aria-busy=true] .icon{animation:turn 1s linear infinite}
 .graph__plot{position:relative;padding-inline-start:3.75rem;touch-action:pan-y}
+.graph:has(.graph__plot--power){--line-1:light-dark(#6f6f6f,#b1b1b1)}
+.graph:has(.graph__plot--memory-traffic){--line-1:light-dark(#8b3a83,#e6a0dd)}
+.graph__plot--power{padding-inline-end:3.75rem}
+.graph__plot--memory-traffic{padding-inline-end:4.5rem}
 .graph__svg{display:block;inline-size:100%;block-size:11rem;overflow:visible}
 .graph__grid{stroke:var(--color-divider);stroke-width:1}
 .graph__grid--base{stroke:var(--color-border)}
@@ -2430,6 +2434,8 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .host-now,.host-now>.now,.host-tables{display:grid;gap:var(--space-5)}
 
 .host-pair{--inset:0rem}
+.host-pair__group{display:grid;gap:var(--space-5)}
+.host-pair__group:not(:has(> :not([hidden]))),.host-now .facts>div:has(.host-memory-rate[hidden]){display:none}
 .host-pair,.host-pair>div{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:var(--space-5) var(--space-6)}
 @media (min-width:90em){.host-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .data-table .lines{display:grid;justify-items:start;gap:var(--space-1)}
