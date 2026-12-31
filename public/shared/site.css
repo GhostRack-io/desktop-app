@@ -969,7 +969,7 @@ input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-ou
 .choices--wide{--choice-min:21rem}
 .choices--wider{--choice-min:22.125rem}
 
-.choices--templates{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(15rem,(100% - var(--space-2))/2)),1fr))}
+.choices--templates,.choices--two-slots{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(var(--choice-min,15rem),(100% - var(--space-2))/2)),1fr))}
 .choice{position:relative;display:grid}
 .choice__input{position:absolute;inset-inline-start:var(--space-4);inset-block-start:1.125rem;z-index:1;margin:0;accent-color:var(--color-accent)}
 .choice__label{display:grid;align-content:start;gap:.25rem;padding:var(--space-4) var(--space-4) var(--space-4) 2.875rem;border:var(--border) solid var(--color-glass-bar-edge);background:var(--glass-card);box-shadow:var(--glass-card-lift);cursor:pointer;border-radius:var(--radius)}
