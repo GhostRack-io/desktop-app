@@ -105,6 +105,8 @@
 --color-graph-1:#e84a00;
 --color-graph-2:#2563d9;
 --color-graph-3:#0f7a5a;
+--color-graph-neutral:#6f6f6f;
+--color-graph-purple:#8b3a83;
 --color-shadow:#1b19161f;
 --color-backdrop:#1b1916b3;
 --color-magnitude-1:#3b4250;
@@ -315,6 +317,8 @@
 --color-graph-1:#f96416;
 --color-graph-2:#73a2ff;
 --color-graph-3:#3ecf9c;
+--color-graph-neutral:#b1b1b1;
+--color-graph-purple:#e6a0dd;
 --color-shadow:#00000066;
 --color-backdrop:#000000bf;
 --color-magnitude-1:#ccd3e0;
@@ -471,6 +475,8 @@
 --color-graph-1:#f96416;
 --color-graph-2:#73a2ff;
 --color-graph-3:#3ecf9c;
+--color-graph-neutral:#b1b1b1;
+--color-graph-purple:#e6a0dd;
 --color-shadow:#00000066;
 --color-backdrop:#000000bf;
 --color-magnitude-1:#ccd3e0;
@@ -1493,6 +1499,13 @@ ul.tag-list{margin:0;padding:0;list-style:none}
 .graph__refresh:hover{background:var(--color-surface-sunken);color:var(--color-text)}
 .graph__refresh[aria-busy=true] .icon{animation:turn 1s linear infinite}
 .graph__plot{position:relative;padding-inline-start:3.75rem;touch-action:pan-y}
+.graph--power{--line-1:var(--color-graph-neutral)}
+.graph--memory-traffic{--line-1:var(--color-graph-purple)}
+.graph__plot.graph--power{padding-inline-end:3.75rem}
+.graph__plot.graph--memory-traffic{padding-inline-end:4.5rem}
+
+@media not all and (min-width:28em){.graph__plot--dual .graph__tick--intermediate{display:none}}
+@media (min-width:48em){@media not all and (min-width:55em){.graph__plot--dual .graph__tick--intermediate{display:none}}}
 .graph__svg{display:block;inline-size:100%;block-size:11rem;overflow:visible}
 .graph__grid{stroke:var(--color-divider);stroke-width:1}
 .graph__grid--base{stroke:var(--color-border)}
@@ -2440,6 +2453,7 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .host-now,.host-now>.now,.host-tables{display:grid;gap:var(--space-5)}
 
 .host-pair{--inset:0rem}
+.host-pair__group{display:contents}
 .host-pair,.host-pair>div{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:var(--space-5) var(--space-6)}
 @media (min-width:90em){.host-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .data-table .lines{display:grid;justify-items:start;gap:var(--space-1)}
