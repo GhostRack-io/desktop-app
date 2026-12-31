@@ -2574,7 +2574,7 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
   .public-host__facts > div { text-align: end; white-space: nowrap; }
   .public-host__facts dd { font-size: var(--text-sm); }
   .public-host__figures { display: grid; align-items: start; gap: var(--space-2) var(--space-5); }
-  .public-host__group { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .public-host__group { display: grid; grid-template-columns: minmax(0, 1fr); inline-size: fit-content; max-inline-size: 100%; }
   .public-host__group > div {
     display: flex;
     flex-wrap: wrap;
