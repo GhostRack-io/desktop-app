@@ -1340,7 +1340,7 @@ ul.tag-list{margin:0;padding:0;list-style:none}
 .empty-state__title{font-size:var(--text-xl)}
 .empty-state .code-block{justify-self:stretch;text-align:start}
 
-.tabs{position:relative;box-shadow:inset 0 calc(var(--border) * -1) var(--color-border)}
+.tabs{position:relative;min-inline-size:0;box-shadow:inset 0 calc(var(--border) * -1) var(--color-border)}
 .page-header+.tabs{margin-block-start:calc(var(--space-4) * -1)}
 .tabs__list{display:flex;gap:var(--space-1);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
 .tabs__list::-webkit-scrollbar{display:none}
@@ -2326,7 +2326,8 @@ form:is([data-action="offering.rent"],[data-action="instance.move"]){display:fle
 .evm-networks{grid-template-columns:minmax(0,1fr)}
 @media (min-width:40em){.evm-networks{grid-template-columns:repeat(2,minmax(0,15rem))}}
 
-.tabs__link>.chain-logo,.chain-duo>.chain-logo{inline-size:1.125em;block-size:1.125em;vertical-align:-.2em}
+.tabs__link>.icon,.tabs__link>.chain-logo,.chain-duo>.chain-logo{inline-size:1.125em;block-size:1.125em;vertical-align:-.2em}
+.tabs__link>:is(.icon,.chain-duo){margin-inline-end:var(--space-2)}
 .chain-duo{display:inline-flex;vertical-align:-.2em}
 .chain-duo>.chain-logo{vertical-align:0}
 .chain-duo>.chain-logo+.chain-logo{margin-inline-start:-.3em}
