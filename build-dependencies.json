@@ -2,13 +2,13 @@
   "schema": 1,
   "ghost": {
     "repository": "https://github.com/GhostRack-io/ghost-cli.git",
-    "revision": "e094ecdaf90bd0f31bfa02ba00d5439ef1d2dbb8",
+    "revision": "dc05bef273cbb22ddf714916111a3d36b8bb374e",
     "package": "ghost",
     "binary": "ghost"
   },
   "mmxwallet": {
     "repository": "https://github.com/mmx-network/mmx-rust-node.git",
-    "revision": "b2733eeb6c2e8321125e3cb82ac79631bbbcc04b",
+    "revision": "ce7c2a580b386c3056e790b63549bf62d7ac166f",
     "package": "mmxwallet",
     "binary": "mmxwallet"
   }
