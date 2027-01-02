@@ -855,16 +855,19 @@ fn restore_creation_quote(offering: &Value, operation: &Value, kind: &Value) -> 
     } else {
         return None;
     };
-    let reserve =
-        if offering["host_mode"] == "cloud_routed" && operation["gateway_tier"] == "shared_ip" {
-            reserve
-                .checked_sub(amount(&offering["address_microusd_per_month"])?)?
-                .checked_add(amount(&network["gateway_base_charge_microusd_per_month"])?)?
-        } else if offering["host_mode"] == "home_gateway" && operation["gateway_tier"].is_string() {
-            reserve.checked_add(amount(&network["gateway_base_charge_microusd_per_month"])?)?
-        } else {
-            reserve
-        };
+    // As `OfferingView::instance_reservation`: no address is held, and a home
+    // gateway's base for every tier but a Dedicated IPv4's.
+    let tier = &operation["gateway_tier"];
+    let reserve = if offering["host_mode"] == "cloud_routed" {
+        reserve.checked_sub(amount(&offering["address_microusd_per_month"])?)?
+    } else if offering["host_mode"] == "home_gateway"
+        && tier.is_string()
+        && *tier != "shared_bandwidth"
+    {
+        reserve.checked_add(amount(&network["gateway_base_charge_microusd_per_month"])?)?
+    } else {
+        reserve
+    };
     Some(json!({
         "disk": disk,
         "disk_adjustment": disk_adjustment.to_string(),
@@ -2794,9 +2797,17 @@ mod tests {
                 json!("shared_bandwidth"),
                 0,
                 2_000_000,
-                "5675000",
+                "3675000",
             ),
-            ("cloud_routed", json!(null), 1_000_000, 0, "4675000"),
+            ("home_gateway", json!("shared_ip"), 0, 2_000_000, "5675000"),
+            (
+                "home_gateway",
+                json!("high_bandwidth"),
+                0,
+                6_000_000,
+                "9675000",
+            ),
+            ("cloud_routed", json!(null), 1_000_000, 0, "3675000"),
             ("cloud_routed", json!("shared_ip"), 1_000_000, 0, "3675000"),
         ] {
             let offering = json!({
