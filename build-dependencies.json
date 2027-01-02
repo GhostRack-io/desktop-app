@@ -2,7 +2,7 @@
   "schema": 1,
   "ghost": {
     "repository": "https://github.com/GhostRack-io/ghost-cli.git",
-    "revision": "667be317f8d86fefc0861ca7d9e5d0cc682b93b8",
+    "revision": "e094ecdaf90bd0f31bfa02ba00d5439ef1d2dbb8",
     "package": "ghost",
     "binary": "ghost"
   },
