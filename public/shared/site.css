@@ -2630,7 +2630,7 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
     .public-host__group--capacity > div { grid-template-columns: minmax(0, 7.5rem) max-content; }
     .public-host__values {
       display: grid;
-      grid-template-columns: 6rem 4.625rem 5.125rem;
+      grid-template-columns: 6rem 4.625rem 5.5rem;
       align-items: baseline;
       text-align: end;
     }
@@ -2656,7 +2656,8 @@ form[data-action="backup.schedule"]{display:grid;grid-template-columns:minmax(0,
     .public-host__group > div { display: block; }
     .public-host__group :is(dt, dd) { display: inline; }
     .public-host__group dt { margin-inline-end: var(--space-2); }
-    .public-host__values > span { display: inline-block; margin-inline-end: var(--space-2); }
+    .public-host__values > span { display: inline-block; }
+    .public-host__values > span:not(:last-child) { margin-inline-end: var(--space-2); }
     .graph--compact .graph__svg { block-size: 4.25rem; }
   }
   @media (min-width: 48em) {
